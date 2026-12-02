@@ -111,6 +111,7 @@ export default defineConfig({
         items: [
           { text: 'All papers', link: '/papers/' },
           { text: 'Proposal', link: '/papers/proposal' },
+          { text: 'Final Paper', link: '/papers/final' },
         ],
       },
       { text: 'Contributing', link: '/contributing' },
