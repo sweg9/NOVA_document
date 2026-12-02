@@ -6,6 +6,8 @@
 \usepackage{array}
 \usepackage{url}
 \usepackage{enumitem}
+\usepackage{iftex}
+\ifXeTeX\usepackage{fontspec}\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]\fi % Times when built with XeTeX; pdfLaTeX (Overleaf) uses Times from IEEEtran
 
 
 
@@ -92,7 +94,7 @@ From these problems we list what the client needs. The resident needs a system t
 \subsection{Proposed Solution}\label{sec:solution}
 We propose a system that uses a camera to find controls, works out what each control operates, adds the confirmed controls to routines, and later runs those routines with a fallback when a command fails. The system follows one end-to-end process of seven stages (S1 to S7) in three phases. For every stage, we define what goes in, what comes out, and what happens on failure. Wireless control comes first. If it fails, as reported by the device platform or, for IR, as seen by a computer-vision (CV) check, a robot presses the control by hand, but only after a safety check.
 
-\textit{What we assume about the robot.} We assume a general-purpose home robot, with a camera head, arms and a mobile base (wheels, tracks or legs), that can move to a control, see both the control and its own hand, and press it. The robot receives a target position and an action, such as press or flip, and does nothing more. It is hidden behind a Robot Abstraction Layer (RAL), so a different robot, a simulator or a simple script can be swapped in. In the prototype, we stand in for such a robot with linear actuators that push straight, carried on a wheeled cart that is positioned by hand (Section III). The robot is kept simple on purpose: finding the control, deciding how to operate it and checking the result are done by the system.
+\textit{What we assume about the robot.} We assume a general-purpose home robot, with a camera head, arms and a mobile base (wheels, tracks or legs), that can move to a control, see both the control and its own hand, and press it. The robot receives a target position and an action, such as press or flip, and does nothing more. It is hidden behind a Robot Abstraction Layer (RAL), so a different robot, a simulator or a simple script can be swapped in. In the prototype, we stand in for such a robot with a linear actuator that pushes straight, carried to the control by a team member (Section III). The robot is kept simple on purpose: finding the control, deciding how to operate it and checking the result are done by the system.
 
 \textit{Phase 1, setup (S1 to S3).} In S1, the system finds and registers the controls in the home. An object detector fine-tuned on our own photos looks for wall switches, toggles and power strips in the robot's camera feed. A small classifier reads the state of each one, and depth data, if the camera provides it, helps place it. Each control is saved as a record, together with a picture fingerprint (an embedding), so that it can be recognized again later. In S2, the system links each control to a device. It can watch as the resident uses the control, or press it and compare the device before and after by camera. A link is confirmed only when the change is clear in the picture and a device detector finds a device where it happened. For each device, the system also sends a test command through each wireless channel (IR, Wi-Fi, Bluetooth) and keeps only the channels that work, so a device can be reached both wirelessly and through the control that the actuator can press. In S3, confirmed links are used to build routines. The system creates one from repeated habits and registers it automatically, and the resident can also build one by hand. The resident is told right away and can give feedback at any time: keep the routine, change it or remove it.
 
@@ -165,7 +167,7 @@ When a physical press is needed, the robot first moves to the control's saved pr
 Before any movement, the Safety Guard checks that no person or pet is near the robot's route or the actuators' work area, that the action is allowed by the risk policy (Requirement 6), and that the position of the control is reliable enough. If any check fails, the action is cancelled and the resident is told why. An emergency stop is always available and halts any movement at once.
 
 \itemhead{Physical Execution and Result Check}
-When the safety gate passes, the robot presses the control through the Manipulator Adapter, and state verification runs again. If the check reports a failure, the system may try again a limited number of times, running the safety gate before every try, and then cancels and tells the resident. An unsure result is handled as in Requirement 8 and never leads to another press.
+When the safety gate passes, the robot presses the control through the Robot Abstraction Layer, and state verification runs again. If the check reports a failure, the system may try again a limited number of times, running the safety gate before every try, and then cancels and tells the resident. An unsure result is handled as in Requirement 8 and never leads to another press.
 
 \itemhead{Learning and Log}
 After each run, the system updates how often the channel it used has worked and how fast it was, giving more weight to recent results, so the next ranking improves. After a successful press, the spot where the robot stood is saved as the control's press spot, so the robot goes there first next time. A mapping loses confidence when a later check after a press disagrees with it, gains it when the check agrees, and becomes Stale if the confidence gets too low or the resident rejects the result. Every run, including a cancelled one, writes a log entry with the trigger, intent, confidence, channel, the result of each stage and whether the result came from the platform or the camera, the main and second checks and the reason for any cancellation. The resident can read the intent, channel and reason of any automatic action in plain language.
@@ -282,7 +284,7 @@ A pretrained image encoder~\cite{dinov2}. Its embedding of a control's picture i
 A computer-vision library. We use it for camera capture and for handling images, such as cropping a control and comparing two pictures.
 
 \itemhead{Linear actuators and a driver board}
-A linear actuator is a small electric motor that pushes a rod straight out and back, which is exactly the motion of pressing a button. We use 12 V, 100 mm actuators, mounted side by side on the cart. A BTS7960 motor driver module sends power to an actuator in either direction (out or back), and an Arduino Nano controller board receives simple commands (push, release) from the Python hub over a USB cable and tells the driver what to do. A 12 V, 2 A power adapter supplies the power. The cart is placed so that one of the actuators faces the control. Without joints there is nothing to plan: the system only chooses which actuator to use and how long to push.
+A linear actuator is a small electric motor that pushes a rod straight out and back, which is exactly the motion of pressing a button. We use a 12 V, 100 mm actuator, held by a team member in the prototype; a cart with a second actuator is planned. A BTS7960 motor driver module sends power to an actuator in either direction (out or back), and an Arduino Nano controller board receives simple commands (push, release) from the Python hub over a USB cable and tells the driver what to do. A 12 V, 2 A power adapter supplies the power. The actuator is placed so that it faces the control. Without joints there is nothing to plan: the system only chooses which actuator to use and how long to push.
 
 \itemhead{VLA models (RT-2, OpenVLA, $\pi_0$)}
 Models that turn camera images and instructions into robot actions. They are candidates to replace the simple script as the motion planner later.
@@ -326,7 +328,7 @@ This section explains in plain words how each requirement is built in the protot
 \item Routines and runs: a routine keeps the habit, its priority and how independently it acts. A run is one action from start to finish and keeps what triggered it, the intent, the channel used, the result and, if it was cancelled, the reason.
 \item The hub keeps one WebSocket open to the server over TLS and signs in with a token. Requests for the models (recognize, check, refind, people) and for a decision (decide) go up through it, and their answers come back. The Dashboard's calls come down through it, and live events of a run go up.
 \item A request with no answer in time is handled on the safe side: no decision means the system only suggests, no people check means no press, and no check means unsure.
-\item The robot is used through one common interface (go to a spot, press, release, stop), so the linear actuators on the cart, the Unity simulator or a simple script can be swapped in, chosen in a settings file. In the prototype, ``go to a spot'' asks a team member to push the cart there. Each wireless channel is a small adapter with the same two abilities: tell whether the device can be reached, and send a command and return the state or error the platform reports, if any.
+\item The robot is used through one common interface (go to a spot, press, release, stop), so the linear actuator or a simple script can be swapped in, chosen in a settings file, and the Unity simulator can be added later. In the prototype, ``go to a spot'' asks a team member to carry the actuator there. Each wireless channel is a small adapter with the same two abilities: tell whether the device can be reached, and send a command and return the state or error the platform reports, if any.
 \end{itemize}
 
 \subsection{Privacy of Photos}
@@ -441,9 +443,9 @@ The way of checking depends on the channel. In the camera check, a main check on
 The robot goes to the control, finds it again in the current photo and turns it into something the actuator can act on.
 \textbf{How it works:}
 \begin{itemize}
-\item The robot goes to the control's saved press spot. In the prototype, the hub asks a team member to push the cart there.
+\item The robot goes to the control's saved press spot. In the prototype, the hub asks a team member to carry the actuator there.
 \item The enclave searches for the control near its saved place: its center may move up to 10\% of the photo. Once fingerprints exist, it must also be similar enough (0.7 as a starting value). If it is not found, or no answer comes within 10 seconds, the run is cancelled and the resident is told.
-\item Each actuator faces one part of the camera's view, set in the hub's settings (the left half for A1, the right half for A2). The planner picks the actuator that faces the control. There is no path to plan.
+\item Each actuator faces one part of the camera's view, set in the hub's settings (the left half for A1, the right half for A2). The planner picks the actuator that faces the control; with one actuator wired, it is always A1. There is no path to plan.
 \item How long to push is set in the hub's settings. After the bench test on the board it is 2,000 ms, the firmware's own limit, followed by a 2-second hold, so the actuator is mounted close enough that the switch goes down within that time.
 \item The planner is a swappable part. A simple script is used, and a VLA model could replace it later.
 \end{itemize}
@@ -465,7 +467,7 @@ The robot presses the control with an actuator, and the result is checked again.
 \begin{itemize}
 \item The hub talks to the Arduino Nano over USB serial (115,200 baud), one command per line: PRESS with the actuator and the push time, RELEASE, STOP, RESET and PING. The Arduino answers each one with OK or ERR and a reason, and drives the BTS7960 motor driver.
 \item The actuator facing the control pushes out, holds briefly and pulls back all the way, so its position does not drift.
-\item The linear actuators, the Unity simulator (for the rough demo and tests) or a simple script can be used, chosen in a settings file.
+\item The linear actuator or a simple script that only records the calls (for tests) can be used, chosen in a settings file.
 \item There are at most 2 tries, made only after a failed check; an unsure result never leads to another press. The Safety Guard runs before each try, and the state check runs after each.
 \item If it still fails, the run is cancelled, and the resident chooses Try again or Leave it in the Dashboard.
 \end{itemize}
@@ -703,6 +705,7 @@ This guide sets up the demonstration on one laptop: the hub with the demo scenar
 \end{itemize}
 
 \subsection{Steps}
+\begingroup\raggedright
 \begin{enumerate}
 \item \textbf{Get the code.} Clone \texttt{backend-server} and \texttt{live-demo} from the \texttt{sweg9} organization into the same folder, with \texttt{--recurse-submodules} so the shared standards come too.
 \item \textbf{Install.} In \texttt{backend-server}: \texttt{uv sync --extra server --extra hub}. In \texttt{live-demo}: \texttt{npm install}. Run \texttt{uv run pytest} to check the backend.
@@ -711,6 +714,7 @@ This guide sets up the demonstration on one laptop: the hub with the demo scenar
 \item \textbf{Open the Dashboard} at \texttt{http://localhost:5173} and sign in with that password.
 \item \textbf{Play the scenarios.} In a second terminal, \texttt{scripts/demo.sh play 1} plays use case 1 and \texttt{play 3} plays use case 2. Each prints pass or fail with the times; the run appears live on the Dashboard.
 \end{enumerate}
+\endgroup
 
 \subsection{Notes}
 \begin{itemize}
