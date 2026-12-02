@@ -6,17 +6,12 @@ outline: false
 
 **NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes.** Geonhak Lee, Jemin An, Jiwon Han, Hyunseo Choi. Department of Information Systems, Hanyang University.
 
-This paper is the reference for every page in this wiki. When a page and the paper disagree, the paper wins.
+This paper is the reference for every page in this wiki. When a page and the paper disagree, the paper wins. It covers the system as built for December 4, 2026: motivation, requirements, development environment and specifications, then architecture and implementation, use cases, installation guide and discussion.
 
-::: warning Two changes since the paper
-- The paper sends crops to a cloud VLM to read controls, infer intent and check results. The team replaced it with its own models (2026-11-17), so the system calls no model API. See [Models](/product/models).
-- The paper runs the backend on AWS EC2, and so does the team (2026-11-20, after a home-only plan on 2026-11-17).
-  - The models and the autonomy policy run in a Nitro Enclave on the instance.
-  - Crops are encrypted at the hub and decrypted only inside the enclave.
-  - The records stay in the hub's database at home.
-  - See [Stack](/overview/stack).
+- [SE Paper - PDF](/papers/final_paper.pdf)
+- [SE Paper - LaTeX](https://github.com/sweg9/docs/blob/main/public/papers/final_paper.tex)
+- [Presentation Slides (KOR)](/slides/NOVA_presentation_KOR.pdf)
+- [Presentation Slides (ENG)](/slides/NOVA_presentation_ENG.pdf)
+- [Demo video](https://youtu.be/e911bv3dwqI)
 
-Everything else follows the paper.
-:::
-
-<PdfViewer src="/papers/proposal.pdf" title="NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes" />
+<PdfViewer src="/papers/final_paper.pdf" title="NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes" />

@@ -1,6 +1,6 @@
 # Project rules
 
-This repo (docs) is the development wiki. Its reference document is the proposal at `public/papers/proposal.pdf`. When a page and the proposal disagree, the proposal wins.
+This repo (docs) is the development wiki. Its reference document is the paper on the Proposal page, `public/papers/final_paper.pdf`. When a page and the proposal disagree, the proposal wins.
 
 - Requirement numbers are FR-01 to FR-12, the same as requirements 1 to 12 in the proposal. They are never renumbered.
 - Numbers from the proposal are starting values to be tuned, not facts.
