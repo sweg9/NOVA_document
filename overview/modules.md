@@ -25,7 +25,8 @@ backend-server/
 │   └── enclave.yaml        the enclave program's limits (the KMS time limit), passed to it the same way
 ├── src/backend/
 │   ├── cli.py              `backend hub`, `backend server`, `backend enclave`, `backend backup`,
-│   │                       `backend export-runs`, `backend seed-demo`, `backend hash-password`
+│   │                       `backend export-runs`, `backend seed-demo`, `backend hash-password`,
+│   │                       `backend dashboard`, `backend ir-learn`, `backend hand`
 │   ├── common/             used by every part
 │   ├── hub/                runs on a laptop at home; owns the database
 │   ├── server/             runs as a pod on k3s on AWS EC2; no database
