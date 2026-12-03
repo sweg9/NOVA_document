@@ -1,7 +1,7 @@
 # Stack
 
 ::: warning Draft
-The stack for the demo. Libraries marked *not in the demo* are for wireless channels: the demo device has none, so no plug or blaster is bought and the adapters are tested with stubs (see the [live-demo plan](/live-demo/PLAN)).
+The stack for the demo. The wireless channel adapters (Wi-Fi plug, IR, Bluetooth) are built but off in the demo (`wireless: stub` in `settings/hub.yaml`): the demo device has none, so no plug or blaster is bought and the run is tested with stubs (see the [live-demo plan](/live-demo/PLAN)). `wireless: real` turns them on; they need the `wireless` extra.
 :::
 
 The [architecture](./architecture) says what the parts are. This page says which machine runs each part, how the machines talk, and which libraries they use. The tables are in [Database](./database), and the code layout in [Modules](./modules).
@@ -59,9 +59,9 @@ If the connection drops, a request without an answer is handled on the safe side
 | Storage | Amazon S3, `boto3` | Sealed photos and model files |
 | Local screen | Streamlit | On the hub; reads the hub's SQLite and works offline |
 | Serial | `pyserial` | Hub to Arduino |
-| Wi-Fi plug | `python-kasa` (TP-Link Tapo or Kasa) or `tinytuya` (Tuya) | *Not in the demo*; depends on the plug chosen later |
-| IR | `python-broadlink` (Broadlink RM4 mini) | *Not in the demo*; depends on the blaster chosen later |
-| Bluetooth | `bleak` | *Not in the demo* |
+| Wi-Fi plug | `python-kasa` (TP-Link Tapo or Kasa) or `tinytuya` (Tuya) | `channels/wifi.py`; the address names the platform. Tapo account and Tuya local keys come from the environment (C-10). Off in the demo (`wireless: stub`) |
+| IR | `python-broadlink` (Broadlink RM4 mini) | `channels/ir.py`; codes learned with `backend ir-learn <host>`. Checked by the camera (FR-08) |
+| Bluetooth | `bleak` | `channels/bt.py`: a GATT write, then the state read back. A device with no state to read is not kept (FR-03) |
 | Logging | Standard `logging` with a JSON formatter | One JSON object per line; see [Logging](#logging) |
 
 ### Interfaces inside the hub

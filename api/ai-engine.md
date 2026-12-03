@@ -35,10 +35,10 @@ found = engine.detect_controls(frame)    # list[ControlBox]
 | `read_state(crop, kind)` | `StateResult` | S1 | M-S1b |
 | `is_clear(crop, score)` | `ClearResult` | S1 | Sharpness and score thresholds |
 | `link_guess(controls, room)` | `list[LinkGuess]` | S1, S2 | M-S2a Linker |
-| `fingerprint(crop)` | `Fingerprint` or `null` | S1, S6 | DINOv2 small, not built: `null` |
+| `fingerprint(crop)` | `Fingerprint` or `null` | S1, S6 | DINOv2 small (TorchScript); `null` while `paths.fingerprint_weights` is `null` |
 | `measure_change(before, after)` | `ChangeResult` | S2 | Frame difference on a grid of cells (NumPy) |
 | `detect_devices(image)` | `list[DeviceBox]` | S2 | M-S2 |
-| `check_effect(before, after, device_box, device_type, action)` | `CheckResult` | S5, S6 | M-S5 baseline measure; the learned MobileNet check is not wired in yet |
+| `check_effect(before, after, device_box, device_type, action)` | `CheckResult` | S5, S6 | M-S5 baseline measure; with `check.learned: true` the learned MobileNet check is the main check of a light and the lamp-area measure the second |
 | `find_people(image)` | `list[PersonBox]` | S1, S6 | Pretrained YOLO |
 | `refind_control(frame, saved)` | `RefindResult` | S6 | M-S1a and fingerprints |
 | `plan_press(control, kind, actuators)` | `PressPlan` | S6 | Script (FR-09) |
@@ -93,7 +93,7 @@ A guess is never a mapping: only a press with a clear change (C-08) links a cont
 | `vector` | 384 numbers | Normalized to length 1, so the cosine similarity is a dot product |
 | `model` | string | Model file, so fingerprints of different models are never compared |
 
-Until DINOv2 is built the call returns `null`, and the hub stores no fingerprint ([Database](/overview/database#controls)). `Fingerprint.similarity(other)` returns the cosine similarity and raises `ValueError` if the models differ. The hub keeps the fingerprints and compares them itself (see [Database](/overview/database#controls)) with the same formula and does not import `ai_engine`. The server keeps no database.
+The model is DINOv2 ViT-S/14 saved once as TorchScript (`python -m ai_engine.fingerprint --export models/fingerprint-dinov2s.pt`, on a machine with internet), since the enclave has no network. While `paths.fingerprint_weights` is `null` the call returns `null`, and the hub stores no fingerprint ([Database](/overview/database#controls)). `Fingerprint.similarity(other)` returns the cosine similarity and raises `ValueError` if the models differ. The hub keeps the fingerprints and compares them itself (see [Database](/overview/database#controls)) with the same formula and does not import `ai_engine`. The server keeps no database.
 
 ### `measure_change(before, after)` (FR-02)
 
@@ -178,7 +178,9 @@ Sections in `ai-engine`'s `settings.yaml`. Values below are starting values. The
 | `paths.state_weights` | `null` | `read_state` |
 | `paths.devices_weights` | `null` | `detect_devices` |
 | `paths.people_weights` | `models/yolo11s.pt` | `find_people` |
-| `paths.fingerprint_weights` | `null` (DINOv2 small, planned) | `fingerprint` |
+| `paths.fingerprint_weights` | `null` (DINOv2 small as TorchScript, exported by `ai_engine.fingerprint`) | `fingerprint` |
+| `check.learned`, `paths.effect_weights` | `false`, `models/effect-check-v1.pt` | `check_effect`: the learned M-S5 check, loaded only when `check.learned` is `true` |
+| `check.light.learned_yes`, `check.light.learned_no` | 0.6, 0.6 | `check_effect`, learned: P(turned as asked) for `yes`, P(no change) for `no` |
 | `paths.prior` | `linker/prior.json` | `link_guess` |
 | `engine.device` | `cpu` | Every model |
 | `detector.predict.conf`, `detector.predict.imgsz` | 0.3, 640 | `detect_controls` |

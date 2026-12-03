@@ -97,7 +97,7 @@ One Python process with `asyncio`. Photos are taken in their own thread, so a sl
 
 **One run at a time.** `orchestrator.py` holds at most one run task.
 
-**`go_to_spot` in the prototype.** `linear_actuators.py` sends an `app.event` with the step `move` and waits until the presenter confirms in the app that the cart is in place.
+**`go_to_spot` in the prototype.** With `confirm_arrival: true` in `settings/hub.yaml`, the orchestrator sets the robot to `waiting` after each move and presses nothing until the presenter taps Arrived in the app (`POST /robot/arrived`); without it in `arrive_wait_s` the run is cancelled (C-04). With it off, the move is shown for 2 s.
 
 ## `server`
 

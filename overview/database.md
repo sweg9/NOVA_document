@@ -70,6 +70,7 @@ Crops are never shown in the log (L-07); a run names a crop only by `crop_id`. A
 | `state_confidence` | number | |
 | `actions` | JSON list | From the kind, for example `["press"]` for a `switch` |
 | `panel_point` | JSON `[x, y]` or null | Null when no marker was in view |
+| `box` | JSON box or null | The last box at `seen_spot_id`, saved by the scan and the watch. Sent in `refind` (FR-09) and in `recognize` with purpose `watch`. A control without a box is not pressed |
 | `fingerprint` | blob or null | 384 float32 numbers, little-endian (1,536 bytes). Null until the enclave computes fingerprints (DINOv2 is planned, not in the current models) |
 | `crop_id` | text → `crops` | The newest clear crop, for the app |
 | `seen_spot_id` | text | Where it was last seen |
@@ -77,7 +78,7 @@ Crops are never shown in the log (L-07); a run names a crop only by `crop_id`. A
 | `seen_at` | time | |
 | `created_at` | time | |
 
-**Same control or new one.** For each clear control in a `recognize.result`, the hub looks for a saved control of the same `kind` at the same spot whose box overlaps, and compares fingerprints once they exist (cosine similarity, in Python; a home has tens of controls, so no vector index is needed). Above the threshold in the settings file, it updates that row. Otherwise it inserts a new one. If the best match is close but its `panel_point` moved more than the set distance, the control's `Verified` mappings become `Stale` (FR-02).
+**Same control or new one.** For each clear control in a `recognize.result`, the hub looks for a saved control of the same `kind` at the same spot whose box overlaps it by at least `same_control_overlap` (IoU, 0.3), and compares fingerprints once they exist (cosine similarity, in Python; a home has tens of controls, so no vector index is needed). Above the threshold in the settings file, it updates that row. Otherwise it inserts a new one. If the best match is close but its `panel_point` moved more than the set distance, the control's `Verified` mappings become `Stale` (FR-02).
 
 ### `devices`
 
