@@ -8,9 +8,9 @@ All recognition runs in the Nitro Enclave on AWS with models we train (decision 
 |---|---|---|---|---|---|
 | M-S1a | S1 Recognize | FR-01 | Camera frame | Boxes of controls with kind: `switch`, `toggle`, `power_strip` | YOLO11n detector, fine-tuned on our photos and synthetic Blender renders (exists) |
 | M-S2a | S2 Map, before a press | FR-02 | Room type, gang count and key position | The device class each key most likely runs | Linker: a probability table from rules and team labels, then an assignment per room (exists, not checked on real links) |
-| M-S1b | S1 Recognize | FR-01 | Crop of one control | State `on`, `off` or `unknown` | YOLO classifier on the crop. Below the confidence threshold the state is `unknown`. Planned; until it exists the state is `unknown` |
-| M-S2 | S2 Map | FR-02 | Region that changed after a control was used | Device type and box, such as `light` or `fan` | YOLO detector for devices, trained on our photos of devices. Planned; until it exists no mapping can become `Verified` (C-08) |
-| M-S5 | S5, S6 Verify | FR-08 | Device crop before and after the command, the expected effect | `yes`, `no` or `unsure` | MobileNetV3-small siamese network trained on synthetic before and after pairs (exists, not checked on real photos). The measure below is the baseline |
+| M-S1b | S1 Recognize | FR-01 | Crop of one control | State `on`, `off` or `unknown` | YOLO11n-cls on the key crop (`state-yolo11n-cls`), wall switches only. 40 of 42 held-out keys right (ai-engine `reports/state-yolo11n-cls.md`). Below the confidence threshold, and for toggles and power strips, the state is `unknown` |
+| M-S2 | S2 Map | FR-02 | Region that changed after a control was used | Device type and box, such as `light` or `fan` | YOLO11n detector for devices, trained on our photos. The first one, `light-yolo11n-hn2`, finds the demo room's ceiling light (14 of 14 test frames) and is the device detector of the map check, so a link to that light can become `Verified` (C-08). Other devices come later |
+| M-S5 | S5, S6 Verify | FR-08 | Device crop before and after the command, the expected effect | `yes`, `no` or `unsure` | MobileNetV3-small siamese network trained on synthetic before and after pairs. On 12 real pairs from the demo video it was right on 6 against 8 for the brightness measure (ai-engine `reports/effect-check-v1-real.md`), so the measure below runs and the learned check is off (`check.learned: false`) |
 
 Intent (S4, FR-05) needs no model. The Routine Engine takes the device and the action from the routine that fired.
 
@@ -42,6 +42,6 @@ Each measure has two thresholds in the settings file: above the upper one the an
 | Model | Labels | Status |
 |---|---|---|
 | M-S1a | `controls[].kind` and `bbox` | Exists |
-| M-S1b | `controls[].state` | Missing: no photo has a state yet. Frames from a video of the demo switch, flipped on and off, are the quickest start |
+| M-S1b | `controls[].state` | 167 labelled keys from the team's photos (ajm-touch, hjw, lgh), mostly one kind of touch panel. More homes' switches are next |
 | M-S2 | `devices[]` with `type` and `bbox` | Missing. Start with the demo devices, a lamp and a fan |
 | M-S5 | Before and after pairs with the real result | Synthetic pairs exist. Real ones are missing: the team records the demo devices being switched on and off and adds them to the dataset. The residents' photos are never used for training (C-05) |

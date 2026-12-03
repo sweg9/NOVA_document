@@ -45,7 +45,7 @@ Seven stages in three phases. Every stage defines what goes in, what comes out, 
 
 | Phase | Stage | What happens |
 |---|---|---|
-| Setup | S1 Recognize | A detector that works from text descriptions finds wall switches, toggles and power strips. A small classifier reads the state, and depth data, if the camera provides it, helps place each control. Each control is saved with a picture fingerprint (embedding) |
+| Setup | S1 Recognize | A detector that works from text descriptions finds wall switches, toggles and power strips. A small classifier reads the state, and depth data, if the camera provides it, helps place each control. Each control is saved with its box, so it is recognized again by its kind and place |
 | Setup | S2 Map | The system links each control to a device, by watching the resident use it or by pressing it and comparing before and after. A link is confirmed only when the change is clear and a device detector finds the device that changed |
 | Setup | S3 Routine | A confirmed link becomes a routine, created from repeated habits or built by hand. The resident is told and can keep, change or remove it |
 | Runtime | S4 Trigger and intent | A sensor, a time or a routine starts a run. The routine names the intent and the target device |

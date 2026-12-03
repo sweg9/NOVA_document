@@ -20,7 +20,7 @@ Only sealed photos and short notes go to the server. Both the edge hub and the b
 
 | Part | Job | Requirement |
 |---|---|---|
-| Control recognition | Finds controls, reads type and state, keeps a fingerprint | 1 |
+| Control recognition | Finds controls, reads type and state, keeps each one's place | 1 |
 | Mapping Registry | Stores which control operates which device, with confidence and status | 2 |
 | Channel adapters | One small adapter per wireless channel | 3, 7 |
 | Routine Engine | Creates routines from habits, handles feedback, starts runs | 4, 5 |
@@ -42,7 +42,7 @@ A trigger fires on the hub. The Routine Engine sends the context to the Nitro En
 
 | Record | Fields |
 |---|---|
-| Control | Type, how it looks now, what can be done with it, position on the panel, picture fingerprint, the spot where the robot stands to press it |
+| Control | Type, how it looks now, what can be done with it, position on the panel and its box in the photo, the spot where the robot stands to press it |
 | Device | Name, type, room, risk, channels that can operate it |
 | Mapping | Control, device, the spot from which the robot saw the device change, confidence, status: `Pending`, `Verified`, `Rejected`, `Stale` |
 | Channel | For each device and channel (IR, Wi-Fi, Bluetooth, physical press): how often it works and how fast it is |

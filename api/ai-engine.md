@@ -25,7 +25,7 @@ found = engine.detect_controls(frame)    # list[ControlBox]
 | Results | Frozen Pydantic models, checked when they are made (A-01). Every result has `confidence` (0 to 1) and `reason`, one sentence from a fixed template (A-02) |
 | Unsure | Below its threshold a call answers `unknown` or `unsure` and does not guess (A-03) |
 | Errors | A bad input (empty image, box outside 0 to 1) raises `ValueError`. A model failure raises `EngineError` with a reason. The enclave then sends no answer and logs only the error's class; the hub handles the missing answer on the safe side and fails the stage (A-04, see [Answers that do not come](/api/hub-messages#answers-that-do-not-come)) |
-| Not trained yet | A call whose model does not exist yet still answers, safely: `read_state` gives `unknown`, `detect_devices` gives nothing, `check_effect` gives `unsure`, `fingerprint` gives `null`. So the hub and the enclave program can be built and tested before the models are trained. `detect_controls` and `find_people` instead raise `EngineError` without their model, because an empty answer would read as "nothing there" (C-04) |
+| Not trained yet | A call whose model does not exist yet still answers, safely: `read_state` gives `unknown`, `detect_devices` gives nothing, `check_effect` gives `unsure`. So the hub and the enclave program can be built and tested before the models are trained. `detect_controls` and `find_people` instead raise `EngineError` without their model, because an empty answer would read as "nothing there" (C-04) |
 
 ## Calls
 
@@ -35,12 +35,11 @@ found = engine.detect_controls(frame)    # list[ControlBox]
 | `read_state(crop, kind)` | `StateResult` | S1 | M-S1b |
 | `is_clear(crop, score)` | `ClearResult` | S1 | Sharpness and score thresholds |
 | `link_guess(controls, room)` | `list[LinkGuess]` | S1, S2 | M-S2a Linker |
-| `fingerprint(crop)` | `Fingerprint` or `null` | S1, S6 | DINOv2 small (TorchScript); `null` while `paths.fingerprint_weights` is `null` |
 | `measure_change(before, after)` | `ChangeResult` | S2 | Frame difference on a grid of cells (NumPy) |
 | `detect_devices(image)` | `list[DeviceBox]` | S2 | M-S2 |
 | `check_effect(before, after, device_box, device_type, action)` | `CheckResult` | S5, S6 | M-S5 baseline measure; with `check.learned: true` the learned MobileNet check is the main check of a light and the lamp-area measure the second |
 | `find_people(image)` | `list[PersonBox]` | S1, S6 | Pretrained YOLO |
-| `refind_control(frame, saved)` | `RefindResult` | S6 | M-S1a and fingerprints |
+| `refind_control(frame, saved)` | `RefindResult` | S6 | M-S1a, by kind and place |
 | `plan_press(control, kind, actuators)` | `PressPlan` | S6 | Script (FR-09) |
 | `versions()` | `dict[str, str]` | Any | Model file names and hashes, for reports and model cards (A-05) |
 
@@ -86,15 +85,6 @@ Guesses, before any press, which class of device each switch key runs. `controls
 
 A guess is never a mapping: only a press with a clear change (C-08) links a control to a device.
 
-### `fingerprint(crop)` (FR-01, FR-09)
-
-| `Fingerprint` field | Type | Rule |
-|---|---|---|
-| `vector` | 384 numbers | Normalized to length 1, so the cosine similarity is a dot product |
-| `model` | string | Model file, so fingerprints of different models are never compared |
-
-The model is DINOv2 ViT-S/14 saved once as TorchScript (`python -m ai_engine.fingerprint --export models/fingerprint-dinov2s.pt`, on a machine with internet), since the enclave has no network. While `paths.fingerprint_weights` is `null` the call returns `null`, and the hub stores no fingerprint ([Database](/overview/database#controls)). `Fingerprint.similarity(other)` returns the cosine similarity and raises `ValueError` if the models differ. The hub keeps the fingerprints and compares them itself (see [Database](/overview/database#controls)) with the same formula and does not import `ai_engine`. The server keeps no database.
-
 ### `measure_change(before, after)` (FR-02)
 
 Compares two crops of the same region, taken before and after the resident flipped a control.
@@ -112,7 +102,7 @@ Runs the device detector on the region that changed (the enclave crops it with s
 
 | `DeviceBox` field | Type | Rule |
 |---|---|---|
-| `type` | device type | Only types the model was trained on, starting with `light` and `fan` |
+| `type` | device type | Only types the model was trained on. The current model, `light-yolo11n-hn2`, knows the demo room's ceiling light (`light`) |
 | `box` | box | In the image passed |
 | `confidence`, `reason` | | |
 
@@ -145,13 +135,13 @@ Its threshold is low on purpose (`people.conf`): a missed person is worse than a
 
 ### `refind_control(frame, saved)` (FR-09)
 
-Finds the saved control again when the cart stands at the press spot. `saved` holds the control's `kind`, `fingerprint` and last `box` at this spot.
+Finds the saved control again when the cart stands at the press spot. `saved` holds the control's `kind` and last `box` at this spot. There are no picture fingerprints (DINOv2 was dropped on 2026-12-03): the control is found again by its kind and place.
 
 | `RefindResult` field | Type | Rule |
 |---|---|---|
-| `found` | boolean | `true` only if a detection of the same kind near the saved box has fingerprint similarity of at least `fingerprint.similarity_to_refind` (0.7) |
+| `found` | boolean | `true` only if a detection of the same kind has its center within `refind.max_shift` of the saved box; of those, the one that overlaps the saved box most |
 | `box` | box or `null` | |
-| `similarity` | number or `null` | `null` when no fingerprint was compared. Until fingerprints exist, `found` is `false` while `refind.require_fingerprint` is `true`; set it to `false` only for a demo, to re-find by place alone |
+| `similarity` | `null` | Kept in the shape; always `null` |
 | `confidence`, `reason` | | `"no switch near the saved place"` |
 
 When `found` is `false`, the run is cancelled and the resident is told (FR-09).
@@ -175,10 +165,9 @@ Sections in `ai-engine`'s `settings.yaml`. Values below are starting values. The
 | Key | Start | Used by |
 |---|---|---|
 | `paths.detector_weights` | `models/detector-yolo11n-640-synth.pt` | `detect_controls`, `refind_control` |
-| `paths.state_weights` | `null` | `read_state` |
-| `paths.devices_weights` | `null` | `detect_devices` |
+| `paths.state_weights`, `state.kinds` | `models/state-yolo11n-cls.pt` (from `state/train.py`), `[switch]` | `read_state`; other kinds answer `unknown` |
+| `paths.devices_weights` | `models/light-yolo11n-hn2.pt` (the demo room's ceiling-light detector; `reports/light-yolo11n-hn2.md` on `main`) | `detect_devices` |
 | `paths.people_weights` | `models/yolo11s.pt` | `find_people` |
-| `paths.fingerprint_weights` | `null` (DINOv2 small as TorchScript, exported by `ai_engine.fingerprint`) | `fingerprint` |
 | `check.learned`, `paths.effect_weights` | `false`, `models/effect-check-v1.pt` | `check_effect`: the learned M-S5 check, loaded only when `check.learned` is `true` |
 | `check.light.learned_yes`, `check.light.learned_no` | 0.6, 0.6 | `check_effect`, learned: P(turned as asked) for `yes`, P(no change) for `no` |
 | `paths.prior` | `linker/prior.json` | `link_guess` |
@@ -189,13 +178,12 @@ Sections in `ai-engine`'s `settings.yaml`. Values below are starting values. The
 | `state.threshold` | 0.7 | `read_state` |
 | `clear.min_score`, `clear.min_sharpness` | 0.5, 80 | `is_clear` |
 | `change.grid`, `change.cell_min`, `change.threshold` | 8, 0.06, 0.3 | `measure_change` |
-| `devices.conf` | 0.5 | `detect_devices` |
+| `devices.conf`, `devices.types` | 0.4, `{ceiling_light: light}` | `detect_devices`: the model's class names become device types |
 | `check.light.upper`, `check.light.lower` | 0.25, 0.05 | `check_effect`, on the lamp area |
 | `check.light.scene_upper`, `check.light.scene_lower` | 0.08, 0.02 | `check_effect`, on the whole frame (`second`) |
 | `check.fan.upper`, `check.fan.lower` | `null`, to be measured | `check_effect` |
 | `people.conf` | 0.25 | `find_people` |
-| `fingerprint.similarity_to_refind` | 0.7 | `refind_control` |
-| `refind.max_shift`, `refind.require_fingerprint` | 0.1, `true` | `refind_control` |
+| `refind.max_shift` | 0.1 | `refind_control` |
 | `press.planner` | `script` | `plan_press`: which planner answers (C-13). An unknown name fails `load` |
 | `press.push_ms` | `{switch: 2000, toggle: 2000, power_strip: 2000}` | `plan_press` |
 

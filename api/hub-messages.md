@@ -132,7 +132,7 @@ On a timeout, a closed connection or a frame that does not fit, the server close
 | Field | Type | Rule |
 |---|---|---|
 | `photo` | sealed | Taken at the press spot |
-| `control` | object | `control_id`, `kind`, `box` (the saved box at this spot), `fingerprint` (`null` until fingerprints exist) |
+| `control` | object | `control_id`, `kind`, `box` (the saved box at this spot) |
 | `actuators` | array | From the hub settings: `id` and `faces`, the part of the image each actuator faces |
 
 ### `refind.result` (server to hub)

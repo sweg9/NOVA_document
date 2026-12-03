@@ -25,14 +25,14 @@ All numbers are **starting values** to be tuned after the first measurements. Ke
 
 ## FR-01 Control recognition
 
-From the robot's camera feed, find wall switches, toggles and power strips and decide the type of each one. Save a record per control with the type, the visible state, the possible actions, its position and a picture fingerprint (embedding), so the same control is recognized later and no duplicate is created. A control that cannot be told clearly is skipped until a clearer frame is available.
+From the robot's camera feed, find wall switches, toggles and power strips and decide the type of each one. Save a record per control with the type, the visible state, the possible actions and its position, so the same control is recognized later by its kind and place and no duplicate is created. A control that cannot be told clearly is skipped until a clearer frame is available.
 
 | How | Value |
 |---|---|
 | Detector | Small YOLO model fine-tuned on our photos, three classes: wall switch, toggle, power strip |
 | Frame rate | Every fifth frame |
 | Type and state | The detector gives the type. A small classifier reads the state of each crop (on, off, or unknown when unsure). A crop is clear enough when the detector's confidence and the crop's sharpness pass their thresholds |
-| Duplicate check | Fingerprint compared with saved ones; very similar means the same control |
+| Duplicate check | The same kind at the same spot whose box overlaps a saved one (IoU at least 0.3) is the same control |
 | Training photos | Real wall switches, toggles and power strips in different places, angles and light. A tool drafts boxes, people correct them |
 | Sessions | A session is one visit to one place at one time of day, with its own light and angles |
 | Split | 80% of the photos train and tune the models and revise the labels; 20% are kept for evaluation only and never used for training or revision |
@@ -118,12 +118,12 @@ A camera check has two parts. The **main check** looks at the device itself (a l
 
 ## FR-09 Robot motion planning
 
-The robot first moves to the control's saved press spot, where the control is visible and within reach of an actuator. Find the control again in the current image, starting from its saved position and fingerprint, and turn it into something the actuator can act on. If it cannot be found or its position is not reliable enough, cancel and tell the resident. Otherwise the planner receives the control, its position and the expected effect, and returns which actuator to use and how long to push. Linear actuators have no joints, so there is no path to plan. The planner is a simple script, used through the RAL so that a VLA model or a different robot can replace it later.
+The robot first moves to the control's saved press spot, where the control is visible and within reach of an actuator. Find the control again in the current image, starting from its saved position, and turn it into something the actuator can act on. If it cannot be found or its position is not reliable enough, cancel and tell the resident. Otherwise the planner receives the control, its position and the expected effect, and returns which actuator to use and how long to push. Linear actuators have no joints, so there is no path to plan. The planner is a simple script, used through the RAL so that a VLA model or a different robot can replace it later.
 
 | How | Value |
 |---|---|
 | Getting there | In the prototype, the actuators are on a wheeled cart that stands in for a mobile base, and a team member pushes it to the spot |
-| Re-finding | Fingerprint similarity at least 0.7 near the saved place, otherwise cancel |
+| Re-finding | The same kind, its center moved at most 10% of the image from the saved place, otherwise cancel |
 | Press depth | Set per kind of control |
 | Planner | A simple script; a VLA model can replace it later |
 | Actuator choice | The cart is placed so that one actuator faces the control; the system only chooses which actuator to use and how long to push. No path to plan |
