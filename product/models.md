@@ -43,5 +43,5 @@ Each measure has two thresholds in the settings file: above the upper one the an
 |---|---|---|
 | M-S1a | `controls[].kind` and `bbox` | Exists |
 | M-S1b | `controls[].state` | 167 labelled keys from the team's photos (ajm-touch, hjw, lgh), mostly one kind of touch panel. More homes' switches are next |
-| M-S2 | `devices[]` with `type` and `bbox` | Missing. Start with the demo devices, a lamp and a fan |
+| M-S2 | `devices[]` with `type` and `bbox` | The demo room's ceiling light (`light-yolo11n-hn2`). Other devices, starting with a lamp and a fan, are next |
 | M-S5 | Before and after pairs with the real result | Synthetic pairs exist. Real ones are missing: the team records the demo devices being switched on and off and adds them to the dataset. The residents' photos are never used for training (C-05) |
