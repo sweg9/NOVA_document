@@ -19,7 +19,7 @@ export default defineConfig({
   base,
   cleanUrls: true,
   lastUpdated: true,
-  srcExclude: ['README.md', 'CLAUDE.md', '.harness/**'],
+  srcExclude: ['.harness/**'],
   rewrites: {
     'live-demo/README.md': 'live-demo/index.md',
     'dataset/README.md': 'dataset/index.md',
@@ -119,7 +119,7 @@ export default defineConfig({
     outline: { level: [2, 3] },
     socialLinks: [{ icon: 'github', link: 'https://github.com/sweg9' }],
     editLink: {
-      pattern: 'https://github.com/sweg9/docs/edit/main/:path',
+      pattern: 'https://github.com/sweg9/docs/edit/main/wiki/:path',
       text: 'Edit this page on GitHub',
     },
     lastUpdated: { text: 'Updated' },

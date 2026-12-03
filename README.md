@@ -2,26 +2,33 @@
 
 Documentation for **NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes**: a camera finds wall switches, toggles and power strips, the system works out which device each one operates, and routines use them through wireless channels or, when those fail, a physical press by a robot (linear actuators on a cart in the prototype). The reference document is the [paper](final_paper.pdf) on the Proposal page.
 
+## Documents
+
+| File | Content |
+|---|---|
+| [final_paper.pdf](final_paper.pdf) | The paper (IEEE format, 21 pages). Its LaTeX source is [final_paper.tex](final_paper.tex) with [refs.bib](refs.bib) |
+| [NOVA_presentation_KOR.pdf](NOVA_presentation_KOR.pdf) | The presentation slides |
+
 ## Wiki
 
-The documents are published as a development wiki at **https://sweg9.github.io/docs/**, with search, a PDF viewer and rendered API specs.
+Everything for the development wiki is in [wiki/](wiki/). It is published at **https://sweg9.github.io/docs/**, with search, a PDF viewer and rendered API specs.
 
 ```bash
+cd wiki
 npm install
 npm run dev   # http://localhost:5173/docs/
 ```
 
-See [contributing.md](contributing.md) for how to add pages, PDFs and API specs.
-
-## Contents
+See [wiki/contributing.md](wiki/contributing.md) for how to add pages, PDFs and API specs.
 
 | Folder | Content |
 |---|---|
-| [overview/](overview/) | Introduction, architecture, stack, related work, team, repositories |
-| [product/](product/) | Requirements 1 to 12, development environment, models, simulator |
-| [dataset/](dataset/) | Labeling spec for the switch-panel dataset |
-| [api/](api/) | API conventions and the draft backend spec (`public/api/`) |
-| [papers/](papers/) | The proposal page. The paper (`final_paper.pdf`, `final_paper.tex`, `refs.bib`) and the slides (`NOVA_presentation_KOR.pdf`) are at the repo root |
+| [wiki/overview/](wiki/overview/) | Introduction, architecture, stack, related work, team, repositories |
+| [wiki/product/](wiki/product/) | Requirements 1 to 12, development environment, models, simulator |
+| [wiki/dataset/](wiki/dataset/) | Plan, PRD, prompts and the labeling spec for the switch-panel dataset |
+| [wiki/live-demo/](wiki/live-demo/) | Plan, PRD and prompts for the Dashboard and the demo screens |
+| [wiki/api/](wiki/api/) | API conventions and the draft backend spec (`wiki/public/api/`) |
+| [wiki/papers/](wiki/papers/) | The Proposal page, which shows the paper and links the slides |
 
 Standards and skills are not stored here. The wiki copies them from [harness](https://github.com/sweg9/harness) at build time.
 

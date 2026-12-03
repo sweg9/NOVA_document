@@ -1,10 +1,10 @@
-node_modules/
-.vitepress/dist/
-.vitepress/cache/
+wiki/node_modules/
+wiki/.vitepress/dist/
+wiki/.vitepress/cache/
 # synced from the harness repo at build time
-.harness/
-standards/
-.DS_Store
+wiki/.harness/
+wiki/standards/
 # copied from the repo root at build time
-public/papers/
-public/slides/
+wiki/public/papers/
+wiki/public/slides/
+.DS_Store

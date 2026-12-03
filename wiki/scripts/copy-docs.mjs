@@ -1,5 +1,5 @@
-// The paper and the slides live at the repo root so they are easy to find on GitHub.
-// The wiki serves them from public/, so copy them there at build time.
+// The paper and the slides live at the repo root, one level above wiki/, so they are easy
+// to find on GitHub. The wiki serves them from public/, so copy them there at build time.
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -11,5 +11,5 @@ const files = {
 
 for (const [from, to] of Object.entries(files)) {
   fs.mkdirSync(path.dirname(path.join(root, to)), { recursive: true })
-  fs.copyFileSync(path.join(root, from), path.join(root, to))
+  fs.copyFileSync(path.join(root, '..', from), path.join(root, to))
 }
