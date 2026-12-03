@@ -6,7 +6,7 @@
 
 ## Add a paper
 
-1. Put the PDF at `public/papers/<name>.pdf`.
+1. Put the PDF at the repo root and add it to `scripts/copy-docs.mjs`, which copies it to `public/papers/<name>.pdf` at build time.
 2. Create `papers/<name>.md` with the viewer:
 
    ```md

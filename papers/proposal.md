@@ -9,7 +9,7 @@ outline: false
 This paper is the reference for every page in this wiki. When a page and the paper disagree, the paper wins. It covers the system as built for December 4, 2026: motivation, requirements, development environment and specifications, then architecture and implementation, use cases, installation guide and discussion.
 
 - [SE Paper - PDF](/papers/final_paper.pdf)
-- [SE Paper - LaTeX](https://github.com/sweg9/docs/blob/main/public/papers/final_paper.tex)
+- [SE Paper - LaTeX](https://github.com/sweg9/docs/blob/main/final_paper.tex)
 - [Presentation Slides](/slides/NOVA_presentation_KOR.pdf)
 - [Demo video](https://youtu.be/e911bv3dwqI)
 

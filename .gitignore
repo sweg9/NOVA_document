@@ -5,3 +5,6 @@ node_modules/
 .harness/
 standards/
 .DS_Store
+# copied from the repo root at build time
+public/papers/
+public/slides/

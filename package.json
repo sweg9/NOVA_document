@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-harness.mjs",
+    "sync": "node scripts/sync-harness.mjs && node scripts/copy-docs.mjs",
     "dev": "npm run sync && vitepress dev",
     "build": "npm run sync && vitepress build",
     "preview": "vitepress preview"
