@@ -1,13 +1,13 @@
 # docs
 
-Documentation for **NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes**: a camera finds wall switches, toggles and power strips, the system works out which device each one operates, and routines use them through wireless channels or, when those fail, a physical press by a robot (linear actuators on a cart in the prototype). The reference document is the [paper](final_paper.pdf) on the Proposal page.
+Documentation for **NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes**: a camera finds wall switches, toggles and power strips, the system works out which device each one operates, and routines use them through wireless channels or, when those fail, a physical press by a robot (linear actuators on a cart in the prototype). The reference document is the [paper](NOVA_documentation.pdf) on the Proposal page.
 
 ## Documents
 
 | File | Content |
 |---|---|
-| [final_paper.pdf](final_paper.pdf) | The paper (IEEE format, 21 pages). Its LaTeX source is [final_paper.tex](final_paper.tex) with [refs.bib](refs.bib) |
-| [NOVA_presentation_KOR.pdf](NOVA_presentation_KOR.pdf) | The presentation slides |
+| [NOVA_documentation.pdf](NOVA_documentation.pdf) | The paper (IEEE format, 21 pages). Its LaTeX source is [NOVA_documentation.tex](NOVA_documentation.tex) with [refs.bib](refs.bib) |
+| [NOVA_presentation.pdf](NOVA_presentation.pdf) | The presentation slides |
 
 ## Wiki
 

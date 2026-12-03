@@ -5,8 +5,8 @@ import path from 'node:path'
 
 const root = process.cwd()
 const files = {
-  'final_paper.pdf': 'public/papers/final_paper.pdf',
-  'NOVA_presentation_KOR.pdf': 'public/slides/NOVA_presentation_KOR.pdf',
+  'NOVA_documentation.pdf': 'public/papers/NOVA_documentation.pdf',
+  'NOVA_presentation.pdf': 'public/slides/NOVA_presentation.pdf',
 }
 
 for (const [from, to] of Object.entries(files)) {
