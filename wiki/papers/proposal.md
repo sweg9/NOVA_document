@@ -11,6 +11,6 @@ This paper is the reference for every page in this wiki. When a page and the pap
 - [SE Paper - PDF](/papers/NOVA_documentation.pdf)
 - [SE Paper - LaTeX](https://github.com/sweg9/docs/blob/main/NOVA_documentation.tex)
 - [Presentation Slides](/slides/NOVA_presentation.pdf)
-- [Demo video](https://youtu.be/e911bv3dwqI)
+- [Demo video](https://www.youtube.com/watch?v=PupATN_QnxI)
 
 <PdfViewer src="/papers/NOVA_documentation.pdf" title="NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes" />
