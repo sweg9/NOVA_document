@@ -11,7 +11,7 @@ The code is in the [sweg9](https://github.com/sweg9) organization. [NOVA](https:
 | [NOVA_document](https://github.com/sweg9/NOVA_document) | This wiki, the paper and the slides |
 | [dataset](https://github.com/sweg9/dataset) | Photos of switch panels and their labels for the detector: collection, drafting boxes, correction (private) |
 
-Until 2026-12-05 the repos were named `ai-engine`, `backend-server`, `live-demo`, `sim-demo` and `docs`. `live-demo` and `sim-demo` were merged into `NOVA_frontend` with their history and are archived.
+Until 2026-12-05 the repos were named `ai-engine`, `backend-server`, `live-demo`, `sim-demo` and `docs`. `live-demo` and `sim-demo` were merged into `NOVA_frontend` with their history, and the original repos were deleted.
 
 ## How they relate
 
