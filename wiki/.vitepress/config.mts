@@ -9,7 +9,7 @@ export default defineConfig({
   cleanUrls: true,
   lastUpdated: true,
   rewrites: {
-    'live-demo/README.md': 'live-demo/index.md',
+    'NOVA_frontend/README.md': 'NOVA_frontend/index.md',
     'dataset/README.md': 'dataset/index.md',
   },
   head: [
@@ -63,19 +63,19 @@ export default defineConfig({
       {
         text: 'Dashboard (NOVA_frontend)',
         items: [
-          { text: 'Documents', link: '/live-demo/' },
-          { text: 'Plan', link: '/live-demo/PLAN' },
-          { text: 'PRD', link: '/live-demo/PRD' },
-          { text: 'Prompts', link: '/live-demo/PROMPTS' },
+          { text: 'Documents', link: '/NOVA_frontend/' },
+          { text: 'Plan', link: '/NOVA_frontend/PLAN' },
+          { text: 'PRD', link: '/NOVA_frontend/PRD' },
+          { text: 'Prompts', link: '/NOVA_frontend/PROMPTS' },
         ],
       },
       {
         text: 'API',
         items: [
           { text: 'Conventions', link: '/api/' },
-          { text: 'NOVA_backend API', link: '/api/backend-server' },
+          { text: 'NOVA_backend API', link: '/api/NOVA_backend' },
           { text: 'Hub messages', link: '/api/hub-messages' },
-          { text: 'NOVA_AI interface', link: '/api/ai-engine' },
+          { text: 'NOVA_AI interface', link: '/api/NOVA_AI' },
         ],
       },
       {

@@ -51,7 +51,7 @@ One set of photos serves several stages. Nothing is collected separately.
 | Role prediction test | S2 | FR-02 | The image and `context` as input, and `role` as the answer. `evidence` is never input |
 | M-S5 check | S5, S6 | FR-08 | `before_image` and `after_image` crops, with `change` as the answer |
 
-Robot motion planning (FR-09) and physical execution (FR-11) are measured in [real runs](/live-demo/PRD). Events are assumed to come from sensors and the hub.
+Robot motion planning (FR-09) and physical execution (FR-11) are measured in [real runs](/NOVA_frontend/PRD). Events are assumed to come from sensors and the hub.
 
 ## 7. Scope
 

@@ -6,9 +6,9 @@ Each service keeps its API as an OpenAPI 3.1 file. This wiki renders the file as
 
 | Service | Spec | Status |
 |---|---|---|
-| NOVA_backend | [Reference](./backend-server) · [`backend-server.yaml`](/api/backend-server.yaml){target="_blank"} | <Badge type="warning" text="draft" /> |
+| NOVA_backend | [Reference](./NOVA_backend) · [`NOVA_backend.yaml`](/api/NOVA_backend.yaml){target="_blank"} | <Badge type="warning" text="draft" /> |
 
-Two contracts are not HTTP and have their own pages: the [hub messages](./hub-messages) between the hub and the server, and the [NOVA_AI interface](./ai-engine), the Python calls the hub makes.
+Two contracts are not HTTP and have their own pages: the [hub messages](./hub-messages) between the hub and the server, and the [NOVA_AI interface](./NOVA_AI), the Python calls the hub makes.
 
 ## Rules
 

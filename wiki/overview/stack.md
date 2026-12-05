@@ -1,7 +1,7 @@
 # Stack
 
 ::: warning Draft
-The stack for the demo. The wireless channel adapters (Wi-Fi plug, IR, Bluetooth) are built but off in the demo (`wireless: stub` in `settings/hub.yaml`): the demo device has none, so no plug or blaster is bought and the run is tested with stubs (see the [Dashboard plan](/live-demo/PLAN)). `wireless: real` turns them on; they need the `wireless` extra.
+The stack for the demo. The wireless channel adapters (Wi-Fi plug, IR, Bluetooth) are built but off in the demo (`wireless: stub` in `settings/hub.yaml`): the demo device has none, so no plug or blaster is bought and the run is tested with stubs (see the [Dashboard plan](/NOVA_frontend/PLAN)). `wireless: real` turns them on; they need the `wireless` extra.
 :::
 
 The [architecture](./architecture) says what the parts are. This page says which machine runs each part, how the machines talk, and which libraries they use. The tables are in [Database](./database), and the code layout in [Modules](./modules).
@@ -82,7 +82,7 @@ A line protocol over USB serial at 115200 baud: `PRESS <actuator> <ms>`, `RELEAS
 | Build | Vite, React 18, TypeScript 5, Node.js 20 | |
 | Server data | TanStack Query | Lists of controls, mappings, routines, runs |
 | Live updates | Browser WebSocket | New control, new routine, run progress |
-| API types | `openapi-typescript` from [backend-server.yaml](/api/backend-server) | The app and the backend share one contract |
+| API types | `openapi-typescript` from [backend-server.yaml](/api/NOVA_backend) | The app and the backend share one contract |
 
 ### Simulator
 
@@ -186,5 +186,5 @@ The hub's SQLite file holds every mapping, routine and run, so the hub backs it 
 
 | Question | Why it matters |
 |---|---|
-| Which Wi-Fi plug and IR blaster to support | Decides the adapter libraries. The demo device has no wireless channel (see the [Dashboard plan](/live-demo/PLAN)), so none is bought for the demo, and the adapters are tested with stubs |
+| Which Wi-Fi plug and IR blaster to support | Decides the adapter libraries. The demo device has no wireless channel (see the [Dashboard plan](/NOVA_frontend/PLAN)), so none is bought for the demo, and the adapters are tested with stubs |
 | The server's domain and TLS certificate | The ingress needs a public name and a certificate, for example from Let's Encrypt |

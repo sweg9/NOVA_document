@@ -51,6 +51,6 @@ A trigger fires on the hub. The Routine Engine sends the context to the Nitro En
 
 ## Interfaces
 
-- **App and backend.** The app asks for the lists of controls, mappings and routines, and sends the resident's choices: confirm or reject a mapping, feedback on a routine, and the emergency stop. The backend pushes live updates: a new control, a new routine, the progress of a run. See the [API reference](/api/backend-server).
+- **App and backend.** The app asks for the lists of controls, mappings and routines, and sends the resident's choices: confirm or reject a mapping, feedback on a routine, and the emergency stop. The backend pushes live updates: a new control, a new routine, the progress of a run. See the [API reference](/api/NOVA_backend).
 - **Hand.** One common interface: `go_to_spot`, `press`, `release`, `stop`. In the prototype, `go_to_spot` asks a team member to push the cart there. The linear actuators on the cart, the Unity simulator or a simple script can be swapped in.
 - **Wireless channel.** Each adapter has two abilities: tell whether the device can be reached, and send a command.

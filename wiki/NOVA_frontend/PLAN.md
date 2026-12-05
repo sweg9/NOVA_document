@@ -25,7 +25,7 @@ A front end that shows the whole process running on real hardware: a camera find
 | Resident | Confirms or rejects mappings, gives feedback on routines, answers questions, uses the emergency stop |
 | Presenter | Runs the demo, starts triggers and creates the failure cases |
 | Evaluator | Reads the results and reasons on screen and in the log |
-| `NOVA_backend` | Provides the API and live updates. See the [API reference](/api/backend-server) |
+| `NOVA_backend` | Provides the API and live updates. See the [API reference](/api/NOVA_backend) |
 | `NOVA_AI` | Provides recognition, state checks and the motion planner |
 
 ## 5. Demo setup

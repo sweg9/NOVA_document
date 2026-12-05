@@ -107,7 +107,7 @@ One FastAPI process in one pod. It keeps no database. It logs JSON lines to stdo
 | Module | Job | Requirement |
 |---|---|---|
 | `main.py` | FastAPI app | |
-| `api/` | One router per tag of the [API](/api/backend-server): `controls`, `devices`, `mappings`, `routines`, `runs`, `safety`. Each call is relayed to the hub as `app.request`; `503` while the hub is offline | |
+| `api/` | One router per tag of the [API](/api/NOVA_backend): `controls`, `devices`, `mappings`, `routines`, `runs`, `safety`. Each call is relayed to the hub as `app.request`; `503` while the hub is offline | |
 | `auth.py` | The hub token check and the login limit; the session itself is checked by the hub | Sign-in |
 | `live.py` | WebSocket to the app: pushes each `app.event` | |
 | `hub_gateway.py` | WebSocket for the hub: checks the hub token, passes requests to the enclave and the answers back, relays `app.request` and `stop` | Hub messages |
@@ -128,7 +128,7 @@ One process in the Nitro Enclave. It has no network and no disk. It talks only t
 
 ## What the enclave needs from `NOVA_AI`
 
-The enclave imports `ai_engine` and calls one `Engine` object for every model step: detecting controls, reading state, the link guess, the change and effect checks, finding people, re-finding a control and planning a press (FR-09). The calls and their results are in [NOVA_AI interface](/api/ai-engine). The enclave passes the opened photos and gets answers; it never loads a model itself.
+The enclave imports `ai_engine` and calls one `Engine` object for every model step: detecting controls, reading state, the link guess, the change and effect checks, finding people, re-finding a control and planning a press (FR-09). The calls and their results are in [NOVA_AI interface](/api/NOVA_AI). The enclave passes the opened photos and gets answers; it never loads a model itself.
 
 ## Tests
 

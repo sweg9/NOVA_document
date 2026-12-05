@@ -15,7 +15,7 @@ NOVA_document/
     ├── overview/           # 소개, 아키텍처, 기술 스택, 관련 연구, 팀, 저장소
     ├── product/            # 요구사항 1~12, 개발 환경, 모델, 시뮬레이터
     ├── dataset/            # 스위치 패널 데이터셋의 계획, PRD, 프롬프트, 라벨링 명세
-    ├── live-demo/          # 대시보드와 데모 화면의 계획, PRD, 프롬프트
+    ├── NOVA_frontend/      # 대시보드와 데모 화면의 계획, PRD, 프롬프트
     ├── api/                # API 규칙과 백엔드 명세 (public/api/)
     ├── standards/          # 팀 표준: 공통 규칙 C-01~C-13, 데이터 모델, 실행 로그, AI 출력, 레포별 의무
     ├── papers/             # Proposal 페이지: 논문과 발표 자료

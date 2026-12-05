@@ -55,7 +55,7 @@ Every message is one JSON object.
 | server to hub | `app.request` | `app.response` | The Dashboard called the API | Any |
 | server to hub | `stop` | `stop.done` | Emergency stop from the app | Any |
 
-The server hands `recognize`, `check`, `refind`, `people` and `decide` to the enclave over vsock ([The enclave link](#the-enclave-link)), unopened, and sends the enclave's answer back with `re` set. The enclave answers in the same shapes as the [NOVA_AI interface](/api/ai-engine): every result has `confidence` and `reason` (A-02), and below its threshold a result is `unknown` or `unsure` (A-03).
+The server hands `recognize`, `check`, `refind`, `people` and `decide` to the enclave over vsock ([The enclave link](#the-enclave-link)), unopened, and sends the enclave's answer back with `re` set. The enclave answers in the same shapes as the [NOVA_AI interface](/api/NOVA_AI): every result has `confidence` and `reason` (A-02), and below its threshold a result is `unknown` or `unsure` (A-03).
 
 ## The enclave link
 
@@ -172,7 +172,7 @@ The Routine Engine on the hub sends it when a trigger opens a run (FR-05). No ph
 
 ### `app.request` (server to hub)
 
-The Dashboard (the resident's web app) calls the [NOVA_backend API](/api/backend-server) on the server, and the server relays each call to the hub, which answers from its database.
+The Dashboard (the resident's web app) calls the [NOVA_backend API](/api/NOVA_backend) on the server, and the server relays each call to the hub, which answers from its database.
 
 | Field | Type | Rule |
 |---|---|---|
