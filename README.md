@@ -46,7 +46,3 @@ npm run dev   # http://localhost:5173/NOVA_document/
 | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) | `dashboard/`: 거주자의 대시보드와 발표자의 데모 화면을 담은 유일한 프런트엔드. `simulator/`: Unity 시뮬레이터와 웹 시뮬레이터로, 실제 하드웨어 없이 간단한 데모와 테스트를 하기 위한 보조 도구 |
 | [NOVA_document](https://github.com/sweg9/NOVA_document) | 이 위키 |
 | [dataset](https://github.com/sweg9/dataset) | 검출기용 스위치 패널 사진과 라벨 |
-
-## 언어
-
-README는 한국어로 씁니다(조직 프로필 `.github`는 영어). 위키, 표준, 코드와 그 밖의 문서는 영어로 씁니다. 코드 주석은 한국어로 써도 됩니다.
