@@ -10,7 +10,6 @@ The code is in the [sweg9](https://github.com/sweg9) organization. [NOVA](https:
 | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) | `dashboard/`: the resident's Dashboard and the presenter's demo screens. `simulator/`: the Unity and web simulator, for the rough demo and tests without the real hardware |
 | [NOVA_document](https://github.com/sweg9/NOVA_document) | This wiki, the paper and the slides |
 | [dataset](https://github.com/sweg9/dataset) | Photos of switch panels and their labels for the detector: collection, drafting boxes, correction (private) |
-| [harness](https://github.com/sweg9/harness) | Standards, shared skills, CI/CD, and the test and evaluation harness |
 
 Until 2026-12-05 the repos were named `ai-engine`, `backend-server`, `live-demo`, `sim-demo` and `docs`. `live-demo` and `sim-demo` were merged into `NOVA_frontend` with their history and are archived.
 
@@ -20,7 +19,6 @@ Until 2026-12-05 the repos were named `ai-engine`, `backend-server`, `live-demo`
 dataset ──> NOVA_AI ──> NOVA_backend ──> NOVA_frontend/dashboard
                              ▲
                              └── NOVA_frontend/simulator (WebSocket, stands in for the hand)
-harness: build, test and release checks for every repo
 ```
 
 - Photos and labels in `dataset` train and evaluate the detector in `NOVA_AI`.
@@ -28,11 +26,4 @@ harness: build, test and release checks for every repo
 - The simulator connects to the Python hub through a WebSocket and stands in for the real hand (see [Simulator](/product/simulator)).
 - Every repo uses the requirement numbers 1 to 12 from the [requirements](/product/requirements).
 
-## Shared skills
-
-Every code repo mounts `harness` as `skills/` at its root (git submodule). See [Skills](/standards/skills/).
-
-```bash
-git clone --recurse-submodules https://github.com/sweg9/<repo>.git
-git submodule update --remote skills   # move to the latest skills, then commit
-```
+The team standards (rules C-01 to C-13, data model, run log, AI output) are on the [Standards](/standards/) pages of this wiki. Until 2026-12-05 they were kept in a separate `harness` repo, mounted in each code repo as `skills/`.

@@ -1,9 +1,6 @@
 wiki/node_modules/
 wiki/.vitepress/dist/
 wiki/.vitepress/cache/
-# synced from the harness repo at build time
-wiki/.harness/
-wiki/standards/
 # copied from the repo root at build time
 wiki/public/papers/
 wiki/public/slides/

@@ -215,7 +215,7 @@ Append-only (L-02): rows are inserted and never updated or deleted. A trigger on
 | `last_crop_id` | text or null | For an `unsure` result |
 | `entry` | JSON | The whole run entry, exactly as the [run log](/standards/execution-log) defines it |
 
-The columns repeat a few fields of `entry` so the app can filter and sort. `entry` is the record: the harness reads it, and `GET /runs` returns `explanation` from it. The JSON Lines file of L-08 is made from `entry`, one row per line, by `NOVA_backend`'s export command.
+The columns repeat a few fields of `entry` so the app can filter and sort. `entry` is the record: the evaluation reads it, and `GET /runs` returns `explanation` from it. The JSON Lines file of L-08 is made from `entry`, one row per line, by `NOVA_backend`'s export command.
 
 Learning (FR-12) runs in the same transaction as the insert: it updates `channels`, the mapping's `confidence` and `status`, the control's `press_spot_id`, and the routine's `priority`.
 

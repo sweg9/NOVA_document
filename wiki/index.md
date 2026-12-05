@@ -32,7 +32,7 @@ features:
     linkText: Open requirements
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>'
     title: Standards
-    details: Mandatory rules for safety, privacy, logging and AI output, synced from the harness repo.
+    details: Mandatory rules for safety, privacy, logging and AI output.
     link: /standards/
     linkText: Read the rules
   - icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9 4 12l4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>'

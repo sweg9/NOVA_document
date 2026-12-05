@@ -17,9 +17,10 @@ NOVA_document/
     ├── dataset/            # 스위치 패널 데이터셋의 계획, PRD, 프롬프트, 라벨링 명세
     ├── live-demo/          # 대시보드와 데모 화면의 계획, PRD, 프롬프트
     ├── api/                # API 규칙과 백엔드 명세 (public/api/)
+    ├── standards/          # 팀 표준: 공통 규칙 C-01~C-13, 데이터 모델, 실행 로그, AI 출력, 레포별 의무
     ├── papers/             # Proposal 페이지: 논문과 발표 자료
     ├── public/             # 그대로 제공되는 파일: API 명세, 이미지, 로고
-    ├── scripts/            # 빌드 단계: harness의 표준과 위의 PDF 복사
+    ├── scripts/            # 빌드 단계: 위의 PDF를 위키로 복사
     └── .vitepress/         # VitePress 사이트 설정과 테마
 ```
 
@@ -33,7 +34,7 @@ npm install
 npm run dev   # http://localhost:5173/NOVA_document/
 ```
 
-페이지, PDF, API 명세를 추가하는 방법은 [wiki/contributing.md](wiki/contributing.md)를 참고하십시오. 표준과 skill은 이 저장소에 저장하지 않습니다. 위키가 빌드할 때 [harness](https://github.com/sweg9/harness)에서 복사해 옵니다.
+페이지, PDF, API 명세를 추가하는 방법은 [wiki/contributing.md](wiki/contributing.md)를 참고하십시오. 팀 표준(규칙 C-01~C-13 등)은 `wiki/standards/`에 있고, 이곳에서 직접 고칩니다.
 
 ## 저장소
 
@@ -45,7 +46,6 @@ npm run dev   # http://localhost:5173/NOVA_document/
 | [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) | `dashboard/`: 거주자의 대시보드와 발표자의 데모 화면을 담은 유일한 프런트엔드. `simulator/`: Unity 시뮬레이터와 웹 시뮬레이터로, 실제 하드웨어 없이 간단한 데모와 테스트를 하기 위한 보조 도구 |
 | [NOVA_document](https://github.com/sweg9/NOVA_document) | 이 위키 |
 | [dataset](https://github.com/sweg9/dataset) | 검출기용 스위치 패널 사진과 라벨 |
-| [harness](https://github.com/sweg9/harness) | 표준, 공유 skill, CI/CD, 테스트 및 평가 harness |
 
 ## 언어
 

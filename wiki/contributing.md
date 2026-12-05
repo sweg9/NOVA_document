@@ -10,12 +10,12 @@ npm run dev       # http://localhost:5173/NOVA_document/
 npm run build     # static site in .vitepress/dist
 ```
 
-`npm run dev` and `npm run build` first copy the standards and skills from the [harness](https://github.com/sweg9/harness) repo into `standards/`. That folder is generated and ignored by git.
+`npm run dev` and `npm run build` first copy the paper and the slides from the repo root into `public/`.
 
 ## Rules
 
 - **English only.** All pages and text are in English. Code comments may be in Korean.
-- **Standards are edited in harness.** Pages under Standards are copies. Change them in harness, and the next build picks them up.
+- **Standards are edited here.** Pages under Standards (`standards/`) are the team rules themselves. NOVA keeps a copy in its `standards/` folder; change both together.
 - **The proposal is the reference.** Requirement numbers (FR-01 to FR-12) follow the paper. When the paper changes, update the pages to match.
 - **Stable ids.** Requirement ids are never renumbered. New ones are appended, old ones are marked deprecated.
 - **Starting values.** Numbers from the paper are starting values to be tuned, not facts.

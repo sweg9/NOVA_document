@@ -137,6 +137,6 @@ Devices are not labeled yet. Start with the demo devices, a lamp and a fan, from
 
 ## Open items
 
-- The harness standard (`per-repo.md`) summarizes this record. Change both together.
+- The standard [`per-repo.md`](/standards/per-repo) summarizes this record. Change both together.
 - No photo has `controls[].state` yet. The state classifier (M-S1b) needs it; frames from a video of the demo switch are the quickest start.
 - Without a depth camera, `height_m` is measured by hand or left `null`.
