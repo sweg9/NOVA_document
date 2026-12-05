@@ -15,7 +15,7 @@ This page says how the code is split so that the three live in one repository wi
 
 ```text
 NOVA_backend/
-├── pyproject.toml          uv project; extras: hub, server, enclave (ai-engine goes into the enclave image)
+├── pyproject.toml          uv project; extras: hub, server, enclave (`ai_engine` from NOVA_AI goes into the enclave image)
 ├── Dockerfile              the server image (no models)
 ├── enclave/                Dockerfile of the enclave image, turned into an EIF with nitro-cli
 ├── settings/
@@ -30,7 +30,7 @@ NOVA_backend/
 │   ├── common/             used by every part
 │   ├── hub/                runs on a laptop at home; owns the database
 │   ├── server/             runs as a pod on k3s on AWS EC2; no database
-│   └── enclave/            runs in the Nitro Enclave; the only part that calls ai-engine
+│   └── enclave/            runs in the Nitro Enclave; the only part that calls `ai_engine` (NOVA_AI)
 ├── migrations/             Alembic, the hub's database
 ├── deploy/
 │   ├── README.md           setting up the EC2 instance
@@ -128,7 +128,7 @@ One process in the Nitro Enclave. It has no network and no disk. It talks only t
 
 ## What the enclave needs from `NOVA_AI`
 
-The enclave imports `ai_engine` and calls one `Engine` object for every model step: detecting controls, reading state, the link guess, the change and effect checks, finding people, re-finding a control and planning a press (FR-09). The calls and their results are in [ai-engine interface](/api/ai-engine). The enclave passes the opened photos and gets answers; it never loads a model itself.
+The enclave imports `ai_engine` and calls one `Engine` object for every model step: detecting controls, reading state, the link guess, the change and effect checks, finding people, re-finding a control and planning a press (FR-09). The calls and their results are in [NOVA_AI interface](/api/ai-engine). The enclave passes the opened photos and gets answers; it never loads a model itself.
 
 ## Tests
 

@@ -23,5 +23,5 @@ To match the proposal, the simulator needs:
 |---|---|
 | A switch panel with wall switches, a toggle and a power strip, plus a lamp and a fan | Done in the web demo (`web/index.html`): SW-02 runs the stand lamp, TG-01 the fan, and PS-01 feeds the fan. Not in the Unity build yet |
 | Linear actuators on a cart in front of the panel, driven through the RAL | In progress. The rail and piston cart exists, but the director calls it directly instead of through `go_to_spot`, `press`, `release` and `stop` |
-| WebSocket connection to the Python hub | Done in the web demo: with `hand: unity_sim` the hub listens on `sim_port` and `web/index.html?hub=ws://127.0.0.1:8765` answers `go_to_spot`, `press`, `release`, `stop` and `reset` (backend-server `ral/unity_sim.py`). Not in the Unity build yet |
+| WebSocket connection to the Python hub | Done in the web demo: with `hand: unity_sim` the hub listens on `sim_port` and `web/index.html?hub=ws://127.0.0.1:8765` answers `go_to_spot`, `press`, `release`, `stop` and `reset` (NOVA_backend `ral/unity_sim.py`). Not in the Unity build yet |
 | Camera view of the panel and the actuators | In progress. A first-person camera on the carriage shows the rod and the control, beside a third-person view and the stage log; there is no panel yet |

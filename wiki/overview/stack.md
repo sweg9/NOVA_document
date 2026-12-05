@@ -1,7 +1,7 @@
 # Stack
 
 ::: warning Draft
-The stack for the demo. The wireless channel adapters (Wi-Fi plug, IR, Bluetooth) are built but off in the demo (`wireless: stub` in `settings/hub.yaml`): the demo device has none, so no plug or blaster is bought and the run is tested with stubs (see the [live-demo plan](/live-demo/PLAN)). `wireless: real` turns them on; they need the `wireless` extra.
+The stack for the demo. The wireless channel adapters (Wi-Fi plug, IR, Bluetooth) are built but off in the demo (`wireless: stub` in `settings/hub.yaml`): the demo device has none, so no plug or blaster is bought and the run is tested with stubs (see the [Dashboard plan](/live-demo/PLAN)). `wireless: real` turns them on; they need the `wireless` extra.
 :::
 
 The [architecture](./architecture) says what the parts are. This page says which machine runs each part, how the machines talk, and which libraries they use. The tables are in [Database](./database), and the code layout in [Modules](./modules).
@@ -73,7 +73,7 @@ If the connection drops, a request without an answer is handled on the safe side
 
 ### Arduino firmware
 
-A line protocol over USB serial at 115200 baud: `PRESS <actuator> <ms>`, `RELEASE <actuator>`, `STOP`, `RESET`, `PING`, each answered with `OK <command> [<actuator>]` or `ERR <command> [<actuator>] <reason>`. The firmware itself caps the push time (2 s), pulls an actuator back when it is held out for 5 s without a `RELEASE`, and refuses `PRESS` after `STOP` until `RESET`. The actuator then stops even if the hub crashes (FR-10). Full table: [backend-server `firmware/README.md`](https://github.com/sweg9/NOVA_backend/blob/main/firmware/README.md).
+A line protocol over USB serial at 115200 baud: `PRESS <actuator> <ms>`, `RELEASE <actuator>`, `STOP`, `RESET`, `PING`, each answered with `OK <command> [<actuator>]` or `ERR <command> [<actuator>] <reason>`. The firmware itself caps the push time (2 s), pulls an actuator back when it is held out for 5 s without a `RELEASE`, and refuses `PRESS` after `STOP` until `RESET`. The actuator then stops even if the hub crashes (FR-10). Full table: [NOVA_backend `firmware/README.md`](https://github.com/sweg9/NOVA_backend/blob/main/firmware/README.md).
 
 ### Dashboard (NOVA_frontend)
 
@@ -186,5 +186,5 @@ The hub's SQLite file holds every mapping, routine and run, so the hub backs it 
 
 | Question | Why it matters |
 |---|---|
-| Which Wi-Fi plug and IR blaster to support | Decides the adapter libraries. The demo device has no wireless channel (see the [live-demo plan](/live-demo/PLAN)), so none is bought for the demo, and the adapters are tested with stubs |
+| Which Wi-Fi plug and IR blaster to support | Decides the adapter libraries. The demo device has no wireless channel (see the [Dashboard plan](/live-demo/PLAN)), so none is bought for the demo, and the adapters are tested with stubs |
 | The server's domain and TLS certificate | The ingress needs a public name and a certificate, for example from Let's Encrypt |

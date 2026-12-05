@@ -55,7 +55,7 @@ Every message is one JSON object.
 | server to hub | `app.request` | `app.response` | The Dashboard called the API | Any |
 | server to hub | `stop` | `stop.done` | Emergency stop from the app | Any |
 
-The server hands `recognize`, `check`, `refind`, `people` and `decide` to the enclave over vsock ([The enclave link](#the-enclave-link)), unopened, and sends the enclave's answer back with `re` set. The enclave answers in the same shapes as the [ai-engine interface](/api/ai-engine): every result has `confidence` and `reason` (A-02), and below its threshold a result is `unknown` or `unsure` (A-03).
+The server hands `recognize`, `check`, `refind`, `people` and `decide` to the enclave over vsock ([The enclave link](#the-enclave-link)), unopened, and sends the enclave's answer back with `re` set. The enclave answers in the same shapes as the [NOVA_AI interface](/api/ai-engine): every result has `confidence` and `reason` (A-02), and below its threshold a result is `unknown` or `unsure` (A-03).
 
 ## The enclave link
 
@@ -65,7 +65,7 @@ Each frame is a 4-byte big-endian length, then that many bytes of UTF-8 JSON, at
 
 | `kind` | From | Fields | When |
 |---|---|---|---|
-| `init` | server | `risk`, `enclave`, `engine` (the parsed `risk.yaml`, `enclave.yaml` and ai-engine's `settings.yaml`), `credentials` | First, on every new connection. The enclave loads the `Engine` on the first `init`, and again only when the settings changed |
+| `init` | server | `risk`, `enclave`, `engine` (the parsed `risk.yaml`, `enclave.yaml` and NOVA_AI's `settings.yaml`), `credentials` | First, on every new connection. The enclave loads the `Engine` on the first `init`, and again only when the settings changed |
 | `ready` | enclave | | The answer to `init` |
 | `credentials` | server | `credentials` | New temporary AWS credentials of the instance role, before the old ones expire |
 | `ask` | server | `envelope`: a request from the hub, unopened | One at a time |
@@ -121,7 +121,7 @@ On a timeout, a closed connection or a frame that does not fit, the server close
 
 | Field | Type | Rule |
 |---|---|---|
-| `change` | `off_to_on` `on_to_off` `none` | What changed. `map`: the direction of `measure_change` on the whole photo. `verify`: from `check_effect`, `none` unless the answer is `yes`. The learned MobileNet check (M-S5) is used when ai-engine's `check.learned` is `true` |
+| `change` | `off_to_on` `on_to_off` `none` | What changed. `map`: the direction of `measure_change` on the whole photo. `verify`: from `check_effect`, `none` unless the answer is `yes`. The learned MobileNet check (M-S5) is used when NOVA_AI's `check.learned` is `true` |
 | `answer` | `yes` `no` `unsure` or `null` | For `verify`: did the command work. `null` for `map`. When the lamp area and the whole room disagree, `unsure`: a wrong `no` would make the hub press again (FR-11) |
 | `device_box` | box or `null` | The region that changed |
 | `device_type` | device type or `null` | `null` when no device was found in the region; then a mapping cannot become `Verified` (C-08) |
@@ -172,7 +172,7 @@ The Routine Engine on the hub sends it when a trigger opens a run (FR-05). No ph
 
 ### `app.request` (server to hub)
 
-The Dashboard (the resident's web app) calls the [backend-server API](/api/backend-server) on the server, and the server relays each call to the hub, which answers from its database.
+The Dashboard (the resident's web app) calls the [NOVA_backend API](/api/backend-server) on the server, and the server relays each call to the hub, which answers from its database.
 
 | Field | Type | Rule |
 |---|---|---|

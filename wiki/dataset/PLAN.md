@@ -25,7 +25,6 @@ Create a small labeled set of photos, taken by the 4 team members, to fine-tune 
 | 4 team members | Each takes about 50 photos, corrects the drafted boxes, writes labels and checks another member's labels |
 | Anyone in a photo or whose space appears | Gives consent, recorded in `consent` |
 | `NOVA_AI` | Trains the detectors and the state classifier with the data |
-| `harness` | Runs the tests and evaluation |
 
 ## 5. Collection method
 
@@ -61,7 +60,7 @@ Robot motion planning (FR-09) and physical execution (FR-11) are measured in [re
 | About 200 to 300 photos and labels from the 4 members | Public data and simulator images |
 | All three control kinds (wall switch, toggle, power strip), with a box on each control | Boxes around a whole appliance. Appliances are recorded by name only |
 | Drafted boxes corrected by hand, cross-checks, personal information checks | Large-scale collection |
-| Fixing the test photos and version management | Automated measurement (`harness`) |
+| Fixing the test photos and version management | Automated measurement (evaluation scripts in `NOVA_AI`) |
 
 ## 8. Schedule (proposed)
 

@@ -1,4 +1,4 @@
-# ai-engine interface
+# NOVA_AI interface
 
 ::: warning Draft
 A first proposal for the Python interface that the enclave calls. `NOVA_AI` owns it and changes this page as it builds it. Numbers are starting values and belong in `NOVA_AI`'s `settings.yaml` (C-12).

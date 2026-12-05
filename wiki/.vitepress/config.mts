@@ -61,7 +61,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Live demo',
+        text: 'Dashboard (NOVA_frontend)',
         items: [
           { text: 'Documents', link: '/live-demo/' },
           { text: 'Plan', link: '/live-demo/PLAN' },
@@ -73,9 +73,9 @@ export default defineConfig({
         text: 'API',
         items: [
           { text: 'Conventions', link: '/api/' },
-          { text: 'backend-server', link: '/api/backend-server' },
+          { text: 'NOVA_backend API', link: '/api/backend-server' },
           { text: 'Hub messages', link: '/api/hub-messages' },
-          { text: 'ai-engine interface', link: '/api/ai-engine' },
+          { text: 'NOVA_AI interface', link: '/api/ai-engine' },
         ],
       },
       {

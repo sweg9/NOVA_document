@@ -23,7 +23,7 @@ npm run build     # static site in .vitepress/dist
 
 ## Add a page
 
-1. Create a Markdown file in the matching folder, for example `api/live-demo.md`.
+1. Create a Markdown file in the matching folder, for example `api/dashboard.md`.
 2. Add it to the sidebar in `.vitepress/config.mts`.
 3. Link to other pages with absolute paths such as `/product/requirements`.
 
