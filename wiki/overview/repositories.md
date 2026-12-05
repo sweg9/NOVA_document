@@ -1,9 +1,10 @@
 # Repositories
 
-The project is split into seven repos in the [sweg9](https://github.com/sweg9) organization.
+The project was developed in seven repos in the [sweg9](https://github.com/sweg9) organization. [NOVA](https://github.com/sweg9/NOVA) gathers their code in one place, by where each part runs: `actuator/` (firmware, simulator), `hub/`, `server/` (API, enclave, Dashboard, deploy), `common/` and `training/`.
 
 | Repo | Role |
 |---|---|
+| [NOVA](https://github.com/sweg9/NOVA) | All parts in one place, by where they run. A snapshot of the repos below as of 2026-12-05 |
 | [dataset](https://github.com/sweg9/dataset) | Photos of switch panels and their labels for the detector: collection, drafting boxes, correction |
 | [ai-engine](https://github.com/sweg9/ai-engine) | Recognition and checking, run in the Nitro Enclave on AWS: YOLO11n control detector, Linker (which device a key runs), MobileNet result check, motion planner |
 | [backend-server](https://github.com/sweg9/backend-server) | FastAPI backend in two run modes: `server` (on k3s on AWS EC2) for the API, the Dashboard and monitoring; `hub` (a laptop at home) for the records, the orchestrator, channel adapters, safety gate, Streamlit screen and the hand. The models and the autonomy policy run in a Nitro Enclave on the same EC2 instance. See [Stack](/overview/stack) |
