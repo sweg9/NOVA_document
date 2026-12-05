@@ -6,7 +6,7 @@ Run these in the `wiki/` folder of the repo.
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173/docs/
+npm run dev       # http://localhost:5173/NOVA_document/
 npm run build     # static site in .vitepress/dist
 ```
 

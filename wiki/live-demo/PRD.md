@@ -6,7 +6,7 @@
 |---|---|
 | Product | A front end that runs and shows the process with the real camera and actuators |
 | Problem | The simulator cannot show how the system behaves with real video, devices and actuators |
-| Solution | Connect to `backend-server` and show results, reasons and failure behavior in one place |
+| Solution | Connect to `NOVA_backend` and show results, reasons and failure behavior in one place |
 | Reference | The [proposal](/papers/proposal). This document adds only the screen requirements (LD), each linked to [FR-01 to FR-12](/product/requirements) |
 | Scope | One front end for both the resident (mappings, routines, log, notifications, emergency stop) and the presenter (camera view, stage progress, trigger controls). The resident's Dashboard (the web app in the proposal) is this front end |
 | Stack | TypeScript 5 and React 18, in a browser. See [Development environment](/product/environment) |
@@ -56,7 +56,7 @@ Priority is M (must), S (should) or C (could).
 
 | Item | Rule | How to check |
 |---|---|---|
-| Privacy | No video leaves the home. Photos go to the server on AWS sealed and are opened only in the Nitro Enclave. The front end calls only `backend-server` | Inspect browser and server request records |
+| Privacy | No video leaves the home. Photos go to the server on AWS sealed and are opened only in the Nitro Enclave. The front end calls only `NOVA_backend` | Inspect browser and server request records |
 | Emergency stop | The button sends the stop at once, which turns off the actuators' motors (FR-10) | Stop test |
 | Explanations | What the screen shows matches the log | Compare screen and log |
 | Live updates | New controls, routines and run progress appear without a reload | Scenario 1 and 3 |

@@ -16,7 +16,7 @@ Create a small labeled set of photos, taken by the 4 team members, to fine-tune 
 |---|---|
 | What to make | About 200 to 300 labeled photos, with 20% of the photos from each session kept aside for testing |
 | What matters | A rough test to check direction. If the results are good, this scale carries through to the final presentation |
-| What not to do | Large-scale collection, strict statistical validation, model training (`ai-engine`) |
+| What not to do | Large-scale collection, strict statistical validation, model training (`NOVA_AI`) |
 
 ## 4. Users and stakeholders
 
@@ -24,7 +24,7 @@ Create a small labeled set of photos, taken by the 4 team members, to fine-tune 
 |---|---|
 | 4 team members | Each takes about 50 photos, corrects the drafted boxes, writes labels and checks another member's labels |
 | Anyone in a photo or whose space appears | Gives consent, recorded in `consent` |
-| `ai-engine` | Trains the detectors and the state classifier with the data |
+| `NOVA_AI` | Trains the detectors and the state classifier with the data |
 | `harness` | Runs the tests and evaluation |
 
 ## 5. Collection method

@@ -1,6 +1,6 @@
 # Prompts
 
-The demo uses no prompts. All recognition runs on local models on the hub; the list and rules are in [Models](/product/models). This page covers only how the demo uses those models and how the screens handle their answers. `ai-engine` and `backend-server` run the models, and the front end holds none.
+The demo uses no prompts. All recognition runs on local models on the hub; the list and rules are in [Models](/product/models). This page covers only how the demo uses those models and how the screens handle their answers. `NOVA_AI` and `NOVA_backend` run the models, and the front end holds none.
 
 ## 1. Models in the demo
 
@@ -18,7 +18,7 @@ Intent (S4) comes from the routine, not a model. The motion planner (FR-09) is a
 1. Fix the model versions and thresholds before the demo, and do not change them during it.
 2. Use only versions that passed `model-regression` on the fixed set. See the [dataset PRD](/dataset/PRD).
 3. Record the model id and its version in the log, so the log alone shows which version produced a result.
-4. The front end never calls a model directly. It uses only the `backend-server` API.
+4. The front end never calls a model directly. It uses only the `NOVA_backend` API.
 5. Failure cases from the demo become candidates for the fixed set, after people and personal information are masked.
 
 ## 3. Screen handling

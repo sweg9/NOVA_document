@@ -1,7 +1,7 @@
 # Database
 
 ::: warning Draft
-A first proposal for the hub's tables. `backend-server` owns the schema; Alembic migrations are the source, and this page follows them once they exist.
+A first proposal for the hub's tables. `NOVA_backend` owns the schema; Alembic migrations are the source, and this page follows them once they exist.
 :::
 
 The hub keeps everything the system remembers (see [What the system remembers](./architecture#what-the-system-remembers)) in one SQLite file, `app.db`, in WAL mode, at home. The server on AWS keeps no database (decision of 2026-11-20): the hub sends what the enclave needs with each request, and the Dashboard reads the records through the server, which relays its calls to the hub (see [Hub messages](/api/hub-messages)). Field names and values follow the [data model](/standards/data-model) and the [run log](/standards/execution-log).
@@ -215,7 +215,7 @@ Append-only (L-02): rows are inserted and never updated or deleted. A trigger on
 | `last_crop_id` | text or null | For an `unsure` result |
 | `entry` | JSON | The whole run entry, exactly as the [run log](/standards/execution-log) defines it |
 
-The columns repeat a few fields of `entry` so the app can filter and sort. `entry` is the record: the harness reads it, and `GET /runs` returns `explanation` from it. The JSON Lines file of L-08 is made from `entry`, one row per line, by `backend-server`'s export command.
+The columns repeat a few fields of `entry` so the app can filter and sort. `entry` is the record: the harness reads it, and `GET /runs` returns `explanation` from it. The JSON Lines file of L-08 is made from `entry`, one row per line, by `NOVA_backend`'s export command.
 
 Learning (FR-12) runs in the same transaction as the insert: it updates `channels`, the mapping's `confidence` and `status`, the control's `press_spot_id`, and the routine's `priority`.
 

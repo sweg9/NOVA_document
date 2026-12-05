@@ -1,7 +1,7 @@
 # Hub messages
 
 ::: warning Draft
-A first proposal for the messages between the hub and the server, for the design of 2026-11-20. `backend-server` owns the contract and changes this page as it builds the modes. Numbers are starting values and belong in settings files.
+A first proposal for the messages between the hub and the server, for the design of 2026-11-20. `NOVA_backend` owns the contract and changes this page as it builds the modes. Numbers are starting values and belong in settings files.
 :::
 
 The hub keeps every record and carries out every run, at home. The server on AWS keeps no records. It is the hub's way to the Nitro Enclave, where the models and the autonomy policy run, and the Dashboard's way to the hub (see [Stack](/overview/stack#where-each-part-runs)).

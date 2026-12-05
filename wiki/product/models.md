@@ -1,6 +1,6 @@
 # Models
 
-All recognition runs in the Nitro Enclave on AWS with models we train (decision of 2026-11-20). The proposal sends crops to a cloud VLM; the team replaced it with our own models (decision of 2026-11-17), so no photo is sent to a model API and nothing is paid per call. The current models are those of the `ai-engine` branch `yolo11n-640-synth`: YOLO11n, Linker and MobileNet. The rules for every model are the [AI output rules](/standards/ai-output) (A-01 to A-08).
+All recognition runs in the Nitro Enclave on AWS with models we train (decision of 2026-11-20). The proposal sends crops to a cloud VLM; the team replaced it with our own models (decision of 2026-11-17), so no photo is sent to a model API and nothing is paid per call. The current models are those of the `NOVA_AI` branch `yolo11n-640-synth`: YOLO11n, Linker and MobileNet. The rules for every model are the [AI output rules](/standards/ai-output) (A-01 to A-08).
 
 ## List
 
@@ -30,7 +30,7 @@ Each measure has two thresholds in the settings file: above the upper one the an
 
 ## Rules
 
-1. Keep each trained model as a versioned file in `ai-engine`, with a model card: training data, date, reason for the change and evaluation result (A-05).
+1. Keep each trained model as a versioned file in `NOVA_AI`, with a model card: training data, date, reason for the change and evaluation result (A-05).
 2. Train and tune on `revise` photos only. `eval` photos are for measuring (see [Labeling](/dataset/labeling)).
 3. Every result has `confidence` (0 to 1) and `reason`, a short sentence from a fixed template (A-02). They feed the log and the plain-language explanations (FR-12).
 4. When unsure, a model answers `unknown` or `unsure` and does not guess (A-03).

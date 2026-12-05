@@ -1,10 +1,10 @@
 # Modules
 
 ::: warning Draft
-The layout of the `backend-server` repository for the design of 2026-11-20. Many modules are still docstrings that say what they will do (see the repository's README). The repository owns its layout and changes this page as it is built.
+The layout of the `NOVA_backend` repository for the design of 2026-11-20. Many modules are still docstrings that say what they will do (see the repository's README). The repository owns its layout and changes this page as it is built.
 :::
 
-[Stack](./stack) says where each part runs. `backend-server` holds three of them:
+[Stack](./stack) says where each part runs. `NOVA_backend` holds three of them:
 - `hub`, on a laptop at home;
 - `server`, a pod on k3s on AWS EC2;
 - `enclave`, the program in the Nitro Enclave on the same instance.
@@ -14,7 +14,7 @@ This page says how the code is split so that the three live in one repository wi
 ## Layout
 
 ```text
-backend-server/
+NOVA_backend/
 ├── pyproject.toml          uv project; extras: hub, server, enclave (ai-engine goes into the enclave image)
 ├── Dockerfile              the server image (no models)
 ├── enclave/                Dockerfile of the enclave image, turned into an EIF with nitro-cli
@@ -121,12 +121,12 @@ One process in the Nitro Enclave. It has no network and no disk. It talks only t
 
 | Module | Job | Requirement |
 |---|---|---|
-| `main.py` | `backend enclave`: listens on vsock (TCP for development); `init` brings `risk.yaml`, `enclave.yaml`, `ai-engine`'s settings and the AWS credentials, and the `Engine` is loaded once (see [The enclave link](/api/hub-messages#the-enclave-link)) | C-12 |
+| `main.py` | `backend enclave`: listens on vsock (TCP for development); `init` brings `risk.yaml`, `enclave.yaml`, `NOVA_AI`'s settings and the AWS credentials, and the `Engine` is loaded once (see [The enclave link](/api/hub-messages#the-enclave-link)) | C-12 |
 | `unseal.py` | Decrypts a sealed photo with KMS, using the enclave's attestation document | C-05 |
 | `handlers.py` | `recognize`, `check`, `refind`, `people`: calls into `ai_engine` | FR-01, FR-02, FR-08 to FR-10 |
 | `policy.py` | Act, ask or suggest from risk and confidence (`decide`) | FR-06, C-03 |
 
-## What the enclave needs from `ai-engine`
+## What the enclave needs from `NOVA_AI`
 
 The enclave imports `ai_engine` and calls one `Engine` object for every model step: detecting controls, reading state, the link guess, the change and effect checks, finding people, re-finding a control and planning a press (FR-09). The calls and their results are in [ai-engine interface](/api/ai-engine). The enclave passes the opened photos and gets answers; it never loads a model itself.
 

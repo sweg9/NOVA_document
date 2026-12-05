@@ -25,8 +25,8 @@ A front end that shows the whole process running on real hardware: a camera find
 | Resident | Confirms or rejects mappings, gives feedback on routines, answers questions, uses the emergency stop |
 | Presenter | Runs the demo, starts triggers and creates the failure cases |
 | Evaluator | Reads the results and reasons on screen and in the log |
-| `backend-server` | Provides the API and live updates. See the [API reference](/api/backend-server) |
-| `ai-engine` | Provides recognition, state checks and the motion planner |
+| `NOVA_backend` | Provides the API and live updates. See the [API reference](/api/backend-server) |
+| `NOVA_AI` | Provides recognition, state checks and the motion planner |
 
 ## 5. Demo setup
 
@@ -71,8 +71,8 @@ The team member who pushes the cart steps out of the actuators' work area before
 
 | Included | Excluded |
 |---|---|
-| Screens that show results and reasons for S1 to S7 | Models (`ai-engine`) |
-| Mapping confirmation, routine feedback, notifications, setup guide | API, registry, routines and safety gate logic (`backend-server`) |
+| Screens that show results and reasons for S1 to S7 | Models (`NOVA_AI`) |
+| Mapping confirmation, routine feedback, notifications, setup guide | API, registry, routines and safety gate logic (`NOVA_backend`) |
 | Plain-language log, pause switches, emergency stop button | Training and evaluation data (`dataset`) |
 | Trigger controls for the presenter, recorded backup of the demo | A mobile robot, several robots, several homes |
 
@@ -85,7 +85,7 @@ The team member who pushes the cart steps out of the actuators' work area before
 | 3 | S4, the channel lookup, log, pause switches and emergency stop | A run on the demo device finds no wireless channel and reaches S6 |
 | 4 | S6 and S7 | Scenarios 1 and 3 run repeatedly and a backup is recorded |
 
-Each round needs the matching `backend-server` and `ai-engine` features. If they are late, build the screens against fake responses in the same API format, and measure only on the real connection.
+Each round needs the matching `NOVA_backend` and `NOVA_AI` features. If they are late, build the screens against fake responses in the same API format, and measure only on the real connection.
 
 ## 9. Success criteria
 

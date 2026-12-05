@@ -10,7 +10,7 @@ Unity 6 LTS is an **auxiliary tool**, not the main result of the project. It sim
 
 ## Current state
 
-The [sim-demo](https://github.com/sweg9/sim-demo) repo holds a furnished house in which a robot finds wall switches and runs S1 to S7 with scripted rules inside Unity. The start screen offers two robot bodies:
+The [NOVA_frontend](https://github.com/sweg9/NOVA_frontend) (`simulator/`) repo holds a furnished house in which a robot finds wall switches and runs S1 to S7 with scripted rules inside Unity. The start screen offers two robot bodies:
 
 - **Rail and piston cart**: a tracked cart with a vertical rail. A carriage on the rail holds the camera and a piston (linear) actuator; the carriage moves to the height of the control and the rod pushes straight ahead (stroke at most 0.40 m). This is the closest match to the linear actuators on a cart in the proposal. In the simulator the cart drives itself; in the prototype a team member pushes it.
 - **CLOiD**: a two-arm home robot that presses with one arm, kept for comparison with a general-purpose robot.

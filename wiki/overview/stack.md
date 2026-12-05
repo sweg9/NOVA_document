@@ -8,14 +8,14 @@ The [architecture](./architecture) says what the parts are. This page says which
 
 ## Where each part runs
 
-The team moved the server to AWS on 2026-11-20 (5th meeting). The 2026-11-17 plan ran everything on one laptop at home. The new plan follows the proposal's AWS backend again, for scalability, and protects the photos with a trusted execution environment (TEE). `backend-server` is still one repository with two run modes, because the hub needs the hardware and the server does not.
+The team moved the server to AWS on 2026-11-20 (5th meeting). The 2026-11-17 plan ran everything on one laptop at home. The new plan follows the proposal's AWS backend again, for scalability, and protects the photos with a trusted execution environment (TEE). `NOVA_backend` is still one repository with two run modes, because the hub needs the hardware and the server does not.
 
 | Place | Runs | Parts | Requirements |
 |---|---|---|---|
 | Home: robot | Camera, Arduino Nano, linear actuators | Takes photos on request, presses on command | FR-01, FR-11 |
 | Home: `hub` | A laptop at home, directly (`uv run`), outside Kubernetes | Reader (asks the robot for photos over USB), Encryption (seals each photo before it leaves the home), SQLite with every record, Mapping Registry, Routine Engine and triggers, Control Module, channel adapters, Safety Guard, Robot Abstraction Layer, learning and the run log, Streamlit (a read-only screen) | FR-02 to FR-05, FR-07, FR-10 to FR-12 |
 | AWS: `server` | A pod on k3s on one EC2 instance | Ingress (Traefik, TLS); FastAPI, which relays the hub's requests to the enclave and the app's calls to the hub and puts sealed photos in S3; the Dashboard (web app); Monitoring (Grafana, Loki) | FR-12 (monitoring) |
-| AWS: Nitro Enclave | An isolated enclave on the same EC2 instance, reached only over vsock | Decryption of the sealed photos, then the ML Engine from `ai-engine` (YOLO11n, Linker, MobileNet, the people detector, the motion planner), then the autonomy Policy | FR-01, FR-02, FR-06, FR-08, FR-09 |
+| AWS: Nitro Enclave | An isolated enclave on the same EC2 instance, reached only over vsock | Decryption of the sealed photos, then the ML Engine from `NOVA_AI` (YOLO11n, Linker, MobileNet, the people detector, the motion planner), then the autonomy Policy | FR-01, FR-02, FR-06, FR-08, FR-09 |
 | AWS: S3 and KMS | Managed services | S3 keeps sealed photos and model files. KMS keeps the key that opens the photos | C-05 |
 | Offline training | A team laptop (Apple M2 Pro: 10-core CPU, 16-core GPU, 16 GB memory), PyTorch on `mps` | Train once on the team dataset and the synthetic renders; the models go into the enclave image | A-05, A-06 |
 
@@ -48,12 +48,12 @@ If the connection drops, a request without an answer is handled on the safe side
 
 | Area | Choice | Notes |
 |---|---|---|
-| Language and tools | Python 3.11, `uv`, `ruff`, `pytest` | `ai-engine` already uses `uv` |
+| Language and tools | Python 3.11, `uv`, `ruff`, `pytest` | `NOVA_AI` already uses `uv` |
 | Models and settings | Pydantic v2, YAML settings files | Every number in settings, not in code |
 | Web framework | FastAPI, Uvicorn | The server API and the WebSocket endpoints, on AWS |
 | Database | SQLite in WAL mode, SQLAlchemy 2, Alembic | Hub only, at home; no database on AWS. Alembic records every schema change. Tables in [Database](./database) |
 | Time triggers | APScheduler | On the hub, in process, no separate queue |
-| Recognition | Ultralytics YOLO11n, Linker (probability table), MobileNetV3-small, a pretrained YOLO for people (PyTorch, CPU) | In `ai-engine`, built into the Nitro Enclave image. No model API (see [Models](/product/models)) |
+| Recognition | Ultralytics YOLO11n, Linker (probability table), MobileNetV3-small, a pretrained YOLO for people (PyTorch, CPU) | In `NOVA_AI`, built into the Nitro Enclave image. No model API (see [Models](/product/models)) |
 | TEE | AWS Nitro Enclaves (`nitro-cli`, vsock), AWS KMS | Opens photos only inside the attested enclave (C-05) |
 | Sealing | `cryptography` (AES-256-GCM), KMS data keys | The hub seals each photo before it sends it |
 | Storage | Amazon S3, `boto3` | Sealed photos and model files |
@@ -73,9 +73,9 @@ If the connection drops, a request without an answer is handled on the safe side
 
 ### Arduino firmware
 
-A line protocol over USB serial at 115200 baud: `PRESS <actuator> <ms>`, `RELEASE <actuator>`, `STOP`, `RESET`, `PING`, each answered with `OK <command> [<actuator>]` or `ERR <command> [<actuator>] <reason>`. The firmware itself caps the push time (2 s), pulls an actuator back when it is held out for 5 s without a `RELEASE`, and refuses `PRESS` after `STOP` until `RESET`. The actuator then stops even if the hub crashes (FR-10). Full table: [backend-server `firmware/README.md`](https://github.com/sweg9/backend-server/blob/main/firmware/README.md).
+A line protocol over USB serial at 115200 baud: `PRESS <actuator> <ms>`, `RELEASE <actuator>`, `STOP`, `RESET`, `PING`, each answered with `OK <command> [<actuator>]` or `ERR <command> [<actuator>] <reason>`. The firmware itself caps the push time (2 s), pulls an actuator back when it is held out for 5 s without a `RELEASE`, and refuses `PRESS` after `STOP` until `RESET`. The actuator then stops even if the hub crashes (FR-10). Full table: [backend-server `firmware/README.md`](https://github.com/sweg9/NOVA_backend/blob/main/firmware/README.md).
 
-### Dashboard (live-demo)
+### Dashboard (NOVA_frontend)
 
 | Area | Choice | Notes |
 |---|---|---|
@@ -116,9 +116,9 @@ The server answers nothing without a sign-in: it is on the internet. The app and
 
 ## Deployment on AWS
 
-The server runs on a one-node k3s cluster on one EC2 instance that supports Nitro Enclaves (4 vCPUs or more, for example `m6i.xlarge`; burstable `t3` types do not). The manifests are in `backend-server/deploy/k8s/` and are applied with `kubectl apply -k`.
+The server runs on a one-node k3s cluster on one EC2 instance that supports Nitro Enclaves (4 vCPUs or more, for example `m6i.xlarge`; burstable `t3` types do not). The manifests are in `NOVA_backend/deploy/k8s/` and are applied with `kubectl apply -k`.
 
-**Tested on real AWS on 2026-11-26** (`backend-server/deploy/aws-test`, about an hour of `m6i.xlarge`, then deleted): a photo from the laptop camera was sealed with KMS on the hub, passed through the server pod on k3s unopened, and opened only inside a real Nitro Enclave (KMS checked its PCR0); the enclave's YOLO found the person at the laptop, so the safety gate cancelled the move (C-04, C-05, FR-10). Not run yet: TLS and the domain, the Dashboard pod, Loki and Grafana, the Nitro Enclaves device plugin (the test started the enclave from systemd on the host) and the images from GHCR. What the test showed:
+**Tested on real AWS on 2026-11-26** (`NOVA_backend/deploy/aws-test`, about an hour of `m6i.xlarge`, then deleted): a photo from the laptop camera was sealed with KMS on the hub, passed through the server pod on k3s unopened, and opened only inside a real Nitro Enclave (KMS checked its PCR0); the enclave's YOLO found the person at the laptop, so the safety gate cancelled the move (C-04, C-05, FR-10). Not run yet: TLS and the domain, the Dashboard pod, Loki and Grafana, the Nitro Enclaves device plugin (the test started the enclave from systemd on the host) and the images from GHCR. What the test showed:
 
 - **The event loop.** The server runs on the standard asyncio loop; uvloop can neither connect nor stream a vsock socket.
 - **Enclave size.** 2 vCPUs and 8 GiB for the enclave, as in the test (torch and the models; 4 GiB was never tried). The enclave image stays under 2 GiB (CPU-only torch), or `nitro-cli build-enclave` fails. Building it needs about 5 GB of free RAM next to the allocator.
@@ -127,8 +127,8 @@ The server runs on a one-node k3s cluster on one EC2 instance that supports Nitr
 | Workload | Kind | Image | Notes |
 |---|---|---|---|
 | `server` | Deployment, 1 replica | `sweg9/backend-server` | FastAPI. Holds no database; relays to the hub and the enclave and puts sealed photos in S3. Readiness and liveness on `GET /healthz` |
-| `ml-engine` | Deployment, 1 replica, with the Nitro Enclaves device plugin | `sweg9/ml-engine` | Starts the enclave image (EIF) built from `ai-engine` with `nitro-cli`, and runs the vsock proxy the enclave uses for KMS. The server reaches the enclave over vsock |
-| `web` | Deployment, 1 replica | `sweg9/live-demo` (nginx with the app build) | Static files only |
+| `ml-engine` | Deployment, 1 replica, with the Nitro Enclaves device plugin | `sweg9/ml-engine` | Starts the enclave image (EIF) built from `NOVA_AI` with `nitro-cli`, and runs the vsock proxy the enclave uses for KMS. The server reaches the enclave over vsock |
+| `web` | Deployment, 1 replica | `sweg9/nova-dashboard` (nginx with the app build) | Static files only |
 | `loki` | StatefulSet, 1 replica | `grafana/loki` | See [Logging](#logging) |
 | `alloy` | DaemonSet | `grafana/alloy` | Reads the pods' logs and sends them to Loki |
 | `grafana` | Deployment, 1 replica | `grafana/grafana` | Loki is provisioned as its data source |
@@ -142,11 +142,11 @@ The server runs on a one-node k3s cluster on one EC2 instance that supports Nitr
 - **Images** are built by GitHub Actions and pushed to the GitHub Container Registry (GHCR). k3s pulls them from there.
 - **The enclave image** is rebuilt when a new model is published. Its attestation value then changes, so the KMS key policy is updated with it.
 - **Data.** Loki's files are on the instance's EBS volume. Sealed photos and model files are in S3. Nothing else is kept on AWS.
-- **Settings.** `settings/server.yaml` goes into a ConfigMap. The Policy runs in the enclave, which has no network, so `settings/risk.yaml`, `settings/enclave.yaml` and `ai-engine`'s `settings.yaml` go into the ConfigMap too and are passed to it over vsock when it starts. No image holds settings (C-12).
+- **Settings.** `settings/server.yaml` goes into a ConfigMap. The Policy runs in the enclave, which has no network, so `settings/risk.yaml`, `settings/enclave.yaml` and `NOVA_AI`'s `settings.yaml` go into the ConfigMap too and are passed to it over vsock when it starts. No image holds settings (C-12).
 - **Training** runs once, offline, on a team laptop's GPU (Apple M2 Pro, `mps`), not on AWS. The trained models go into a new enclave image. There is no continuous training.
 - **Training data**: the team dataset and the synthetic renders. The hub's records are not used to train (the decision of 2026-11-24 to use them was dropped with continuous training), and the Linker stays a rule-based table. The residents' sealed photos are never opened for training. They are opened only in the enclave, which has no GPU. Real before and after pairs for M-S5 come from the team's own recordings of the demo devices, added to the dataset.
 - **Tests** still run with `uv run pytest` outside the cluster.
-- **Setting up the instance** (k3s, the Nitro Enclaves allocator and device plugin, the KMS key policy, the S3 bucket) is in `backend-server/deploy/README.md`.
+- **Setting up the instance** (k3s, the Nitro Enclaves allocator and device plugin, the KMS key policy, the S3 bucket) is in `NOVA_backend/deploy/README.md`.
 
 ```bash
 kubectl create secret generic app -n sweg9 --from-literal=HUB_TOKEN=...

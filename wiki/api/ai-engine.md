@@ -1,10 +1,10 @@
 # ai-engine interface
 
 ::: warning Draft
-A first proposal for the Python interface that the enclave calls. `ai-engine` owns it and changes this page as it builds it. Numbers are starting values and belong in `ai-engine`'s `settings.yaml` (C-12).
+A first proposal for the Python interface that the enclave calls. `NOVA_AI` owns it and changes this page as it builds it. Numbers are starting values and belong in `NOVA_AI`'s `settings.yaml` (C-12).
 :::
 
-Since 2026-11-20 `ai-engine` runs inside the Nitro Enclave on AWS (see [Stack](/overview/stack#where-each-part-runs)). The enclave program imports it, opens the sealed photos the hub sends, and calls it for each request of the [hub messages](/api/hub-messages). This page lists every call. The hub and the server never import `ai_engine`. The `Engine` is on the `ai-engine` branch `yolo11n-640-synth`, next to the training scripts of the control detector, the Linker and the effect check. Calls marked below as not built or not trained answer safely. The models behind each call are in [Models](/product/models); the rules for their answers are the [AI output rules](/standards/ai-output).
+Since 2026-11-20 `NOVA_AI` runs inside the Nitro Enclave on AWS (see [Stack](/overview/stack#where-each-part-runs)). The enclave program imports it, opens the sealed photos the hub sends, and calls it for each request of the [hub messages](/api/hub-messages). This page lists every call. The hub and the server never import `ai_engine`. The `Engine` is on the `NOVA_AI` branch `yolo11n-640-synth`, next to the training scripts of the control detector, the Linker and the effect check. Calls marked below as not built or not trained answer safely. The models behind each call are in [Models](/product/models); the rules for their answers are the [AI output rules](/standards/ai-output).
 
 ## Use
 
@@ -17,8 +17,8 @@ found = engine.detect_controls(frame)    # list[ControlBox]
 
 | Rule | |
 |---|---|
-| Package | `ai_engine`, in the `ai-engine` repo next to the training code (`detector/`, `linker/`, `effect_check/`) |
-| Loading | `Engine.load(settings, root=None)` takes the settings as a dict and loads every model file named under `paths` in them, relative to `root` (the repo root by default). It fails at once if a named file or a needed setting is missing; a path set to `null` means that model is not trained yet. The enclave has no disk or network and no image holds settings (C-12), so the server reads `ai-engine`'s `settings.yaml` from the ConfigMap and passes it over vsock when the enclave starts, as it does with `risk.yaml`. Model files are built into the enclave image. The enclave program calls `load` at start, not during a run. Training scripts may still read `settings.yaml` from the repo |
+| Package | `ai_engine`, in the `NOVA_AI` repo next to the training code (`detector/`, `linker/`, `effect_check/`) |
+| Loading | `Engine.load(settings, root=None)` takes the settings as a dict and loads every model file named under `paths` in them, relative to `root` (the repo root by default). It fails at once if a named file or a needed setting is missing; a path set to `null` means that model is not trained yet. The enclave has no disk or network and no image holds settings (C-12), so the server reads `NOVA_AI`'s `settings.yaml` from the ConfigMap and passes it over vsock when the enclave starts, as it does with `risk.yaml`. Model files are built into the enclave image. The enclave program calls `load` at start, not during a run. Training scripts may still read `settings.yaml` from the repo |
 | Images | NumPy arrays as OpenCV gives them: `uint8`, height × width × 3, BGR |
 | Boxes and points | Ratios from 0 to 1 of the image size, `[x1, y1, x2, y2]`, the same as in the [hub messages](/api/hub-messages#shared-shapes) |
 | Threads | One call at a time. The enclave program calls the engine from one worker thread |
@@ -160,7 +160,7 @@ A plan with `actuator: null` cancels the run. The Safety Guard runs after the pl
 
 ## Settings
 
-Sections in `ai-engine`'s `settings.yaml`. Values below are starting values. The enclave gets this file over vsock at start (see [Use](#use)). Model files are under `paths`, next to the paths the training scripts use, so each file is named once; `null` means not trained yet.
+Sections in `NOVA_AI`'s `settings.yaml`. Values below are starting values. The enclave gets this file over vsock at start (see [Use](#use)). Model files are under `paths`, next to the paths the training scripts use, so each file is named once; `null` means not trained yet.
 
 | Key | Start | Used by |
 |---|---|---|
