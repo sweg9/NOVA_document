@@ -1,6 +1,6 @@
 # Models
 
-All recognition runs in the Nitro Enclave on AWS with models we train (decision of 2026-11-20). The proposal sends crops to a cloud VLM; the team replaced it with our own models (decision of 2026-11-17), so no photo is sent to a model API and nothing is paid per call. The current models are those of the `NOVA_AI` branch `yolo11n-640-synth`: YOLO11n, Linker and MobileNet. The rules for every model are the [AI output rules](/standards/ai-output) (A-01 to A-08).
+All recognition runs in the Nitro Enclave on AWS with models we train (decision of 2026-11-20). The proposal sends crops to a cloud VLM; the team replaced it with our own models (decision of 2026-11-06), so no photo is sent to a model API and nothing is paid per call. The current models are those of the `NOVA_AI` branch `yolo11n-640-synth`: YOLO11n, Linker and MobileNet. The rules for every model are the [AI output rules](/standards/ai-output) (A-01 to A-08).
 
 ## List
 
