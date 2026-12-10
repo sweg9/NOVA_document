@@ -2,7 +2,7 @@
 
 The switch-panel dataset trains the detector (FR-01) and has to let a model answer three questions from an image: **where** the control is, **how** to operate it, and **what** it turns on. One JSON record per image holds a list of controls.
 
-Photos show real wall switches, toggles and power strips in different places, from different angles and in different light. A tool (Grounding DINO or OWL-ViT) drafts the boxes first, and we correct them by hand. Photos are taken in sessions, and every session gives 20% of its photos to the evaluation set.
+Photos show real wall switches, toggles and power strips in different places, from different angles and in different light. For photos from the web, Grounding DINO drafts the boxes from text queries such as "power strip" and "rocker switch", and every draft is checked and corrected by hand before training. Photos are taken in sessions, and every session gives 20% of its photos to the evaluation set.
 
 ::: tip Rules
 - Write `null` for anything you do not know. Never guess a value.

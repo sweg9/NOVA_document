@@ -8,7 +8,7 @@
 
 ```text
 NOVA_document/
-├── NOVA_documentation.pdf  # 논문 (IEEE 형식, 21쪽)
+├── NOVA_documentation.pdf  # 논문 최종본 (IEEE 형식, 22쪽)
 ├── NOVA_documentation.tex  # 논문의 LaTeX 소스, refs.bib 포함
 ├── NOVA_presentation.pdf   # 발표 자료
 └── wiki/                   # 개발 위키, https://sweg9.github.io/NOVA_document/ 에 게시

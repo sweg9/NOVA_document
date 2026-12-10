@@ -139,7 +139,7 @@ VLA models take camera images and language instructions and produce robot action
 Recent scene-understanding work treats the link between a control and the device it operates as a research problem of its own. Zhang \emph{et al.}~\cite{fun3dsg} build open-vocabulary functional 3D scene graphs from RGB-D images and use VLMs and LLMs to infer remote relations, such as the one between a ceiling light and its switch, each with a confidence score. They note that a static 3D reconstruction cannot show which switch controls a particular light. FunFact~\cite{funfact} turns candidate relations into variables of a factor graph and reasons over the whole scene, because the effect of toggling a switch is not visible in static appearance. FunGraph~\cite{fungraph} finds small functional elements such as switches and handles in 3D, but keeps relations between a light switch and a light out of its graph. These works infer links from what the camera sees. Our system adds the missing step: it presses the key and checks what changed, so the guess is tested by its effect.
 
 \itemhead{Open-Vocabulary Detection}
-OWL-ViT~\cite{owlvit} and Grounding DINO~\cite{gdino} find object categories in an image from a text query, without retraining. Wall switches, toggles and power strips come in many shapes and are not covered well by detectors with fixed categories, so a text query such as ``wall switch'' or ``power strip'' is a practical way to get candidates in S1. YOLO-World~\cite{yoloworld} brings text queries to a real-time YOLO detector, and YOLOE~\cite{yoloe} adds visual prompts and a prompt-free mode at real-time speed. In our demo room, however, YOLO-World found none of the 14 lit ceiling panels, so we trained our own light detector (Section~\ref{sec:impl}). These detectors only locate objects. They do not say what a control operates, which is the job of our mapping stage.
+OWL-ViT~\cite{owlvit} and Grounding DINO~\cite{gdino} find object categories in an image from a text query, without retraining. Wall switches, toggles and power strips come in many shapes and are not covered well by detectors with fixed categories, so a text query such as ``wall switch'' or ``power strip'' is a practical way to get candidate boxes. We used Grounding DINO in this way only as a labelling tool: it drafted the boxes of the web photos in our dataset, which we then checked and corrected (Section~\ref{sec:recog}). YOLO-World~\cite{yoloworld} brings text queries to a real-time YOLO detector, and YOLOE~\cite{yoloe} adds visual prompts and a prompt-free mode at real-time speed. In our demo room, however, YOLO-World found none of the 14 lit ceiling panels, so we trained our own light detector (Section~\ref{sec:impl}). These detectors only locate objects. They do not say what a control operates, which is the job of our mapping stage.
 
 \itemhead{Closed-Loop Embodied Agents}
 SayCan~\cite{saycan} limits a language model to actions that the robot can really do in the current scene. Inner Monologue~\cite{innermono} feeds back whether an action worked, and shows that this feedback helps a robot finish its instructions. Du \emph{et al.}~\cite{du} use a VLM to answer questions about an image and decide whether a task succeeded. AHA~\cite{aha} fine-tunes a VLM on failures made by perturbing successful simulated demonstrations, and both detects and explains failures in robotic manipulation. These works show that visual feedback can check results, but they check whether a single task given to the robot succeeded. They do not manage a mixed set of household devices and channels, and they do not learn which channel to trust for which device.
@@ -248,7 +248,7 @@ Visual Studio Code is a light source-code editor from Microsoft. It is our main 
 
 \itemhead{GitHub}
 \logofig{height=0.6in}{logo_github}{GitHub}
-GitHub is a cloud platform for version control and teamwork, built on Git. We keep the code in public repositories, the photo dataset in a private repository, and the trained models in the model repository with Git LFS. We use branches, pull requests, issues and code review. The LaTeX files of our documents are stored there as well.
+GitHub is a cloud platform for version control and teamwork, built on Git. We keep the code in public repositories, the photo dataset in a private repository, and the trained models on a Git LFS branch of \texttt{NOVA\_AI}. We use branches, pull requests, issues and code review. The LaTeX files of our documents are stored there as well.
 
 \itemhead{Overleaf}
 \logofig{height=0.36in}{logo_overleaf}{Overleaf}
@@ -420,12 +420,12 @@ Fig.~\ref{fig:dash} shows the main screens at phone width.
 \label{fig:dash}
 \end{figure*}
 
-\subsection{Control Recognition (Requirement 1)}
+\subsection{Control Recognition (Requirement 1)}\label{sec:recog}
 The hub sends a photo from the robot's camera to the enclave, which finds each control, and the hub remembers it so that it can be recognized later.
 \textbf{How it works:}
 \begin{itemize}
 \item A YOLO11n detector, fine-tuned at 640 pixels on our own photos and on synthetic Blender renders, looks for three kinds of control: switch, toggle and power strip. It runs on the CPU in the enclave, and boxes below 0.3 confidence are dropped.
-\item Our photos show real wall switches, toggles and power strips in different places, from different angles and in different light. A tool drafts the boxes first and we correct them by hand. The photos are kept in a private repository.
+\item Our photos show real wall switches, toggles and power strips in different places, from different angles and in different light. For the photos from the web, Grounding DINO~\cite{gdino} drafts the boxes from text queries such as ``power strip'' and ``rocker switch'', and every draft is checked and corrected before training. The photos are kept in a private repository.
 \item We take the photos in sessions. One session is one visit to one place at one time of day, with its own light and angles. The photos are split 8 to 2: 80\% is used to train and revise, and 20\% is kept only for evaluation.
 \item The evaluation 20\% is not taken from a single session. Every session gives 20\% of its own photos, so the evaluation set has the same mix of places and light as all the data. Photos taken within a few seconds of each other go to the same side, so an almost identical picture is never in both. A new model is adopted only if it is not worse than the previous one on this set.
 \item A detection counts as clear when its confidence is at least 0.5 and the crop is sharp enough (variance of the Laplacian~\cite{laplacian} at least 80). An unclear one is skipped until a clearer photo comes.
@@ -597,7 +597,7 @@ Fig.~\ref{fig:hand} shows the hand of the prototype, and Fig.~\ref{fig:uc1}(b) a
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.86\columnwidth]{v_actuator}
-\caption{The hand of the prototype, from the demo video: (1) the 12~V linear actuator (100~mm stroke, up to 100~N), (2) the BTS7960 motor driver (HW-039 board), (3) the Arduino Nano, which takes the hub's commands over USB, and (4) the 12~V power.}
+\caption{The hand of the prototype, from the demo video, with its parts labelled: the 12~V linear actuator (100~mm stroke, up to 100~N), the BTS7960 motor driver (HW-039 board), the Arduino Nano, which takes the hub's commands over USB, and the 12~V power.}
 \label{fig:hand}
 \end{figure}
 
@@ -624,7 +624,7 @@ Fig.~\ref{fig:history} shows the history and statistics on the Dashboard.
 
 %=====================================================================
 \section{Architecture and Implementation}\label{sec:impl}
-This section describes the system as built for the demonstration on December 4, 2026: the overall architecture, how the code is organized, each module, and how we tested it.
+This section describes the system as built: the overall architecture, how the code is organized, each module, and how we tested it.
 
 \subsection{Overall Architecture}
 Fig.~\ref{fig:arch} shows the parts and how they talk. The system has four places where code runs.
@@ -644,7 +644,7 @@ A run follows the seven stages of Section I-C. A trigger opens a run on the hub.
 \end{figure*}
 
 \subsection{Directory Organization}
-The code is split into seven repositories of the GitHub organization \texttt{sweg9}, listed in Table~\ref{tab:repos}. One shared repository holds the standards and skills, and the others mount it as a git submodule, so every repository is checked against the same rules (for example C-04, a press only after the safety gate, and C-05, no unsealed photo leaves the home). Table~\ref{tab:folders} lists the main folders of the backend, where the run path lives.
+The code is kept in six repositories of the GitHub organization \texttt{sweg9}, listed in Table~\ref{tab:repos}. Each part is developed in its own repository: \texttt{NOVA\_AI} holds the models, \texttt{NOVA\_backend} the hub, the server and the enclave program, and \texttt{NOVA\_frontend} the Dashboard and the simulator. \texttt{NOVA} gathers all of them in one workspace, arranged by where the code runs: the hand, the hub at home, the server on AWS and the offline training. Table~\ref{tab:folders} lists its folders. The team standards (the common rules C-01 to C-13, the data model, the run log and the output of the models) are kept in \texttt{NOVA\_document} and published in the development wiki, so every repository follows the same rules, for example C-04, a press only after the safety gate, and C-05, no unsealed photo leaves the home.
 
 \begin{table}[!t]
 \caption{Repositories}
@@ -652,23 +652,22 @@ The code is split into seven repositories of the GitHub organization \texttt{swe
 \centering
 \footnotesize
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{p{2.35cm}>{\raggedright\arraybackslash}p{5.35cm}}
+\begin{tabular}{p{2.45cm}>{\raggedright\arraybackslash}p{5.25cm}}
 \hline
 Repository & Contents\\
 \hline
-\texttt{backend-server} & Hub and server modes, enclave program, Arduino firmware, deployment (k3s, AWS test), OpenAPI contract\\
-\texttt{ai-engine} & Control detector, light detector, Linker, effect check, synthetic renders, model cards\\
-\texttt{live-demo} & Resident's Dashboard (React, TypeScript) with a browser mock\\
-\texttt{dataset} & Labelled photos of switches, toggles, power strips; label checks\\
-\texttt{sim-demo} & Unity simulator and a web version of the quick demo\\
-\texttt{docs} & Development wiki and papers\\
-\texttt{harness} & Standards and shared skills (git submodule)\\
+\texttt{NOVA} & Every part in one workspace, by where it runs: hand, hub, server, training\\
+\texttt{NOVA\_AI} & Control detector, light detector, Linker, effect check, synthetic renders, model cards; the trained weights on a Git LFS branch\\
+\texttt{NOVA\_backend} & Hub, server and enclave modes, Arduino firmware, deployment (k3s, AWS test), OpenAPI contract\\
+\texttt{NOVA\_frontend} & Resident's Dashboard (React, TypeScript) with a browser mock; Unity and web simulators\\
+\texttt{NOVA\_document} & Development wiki, team standards, this paper and the slides\\
+\texttt{dataset} & Labelled photos of switches, toggles and power strips; label checks (private)\\
 \hline
 \end{tabular}
 \end{table}
 
 \begin{table}[!t]
-\caption{Main folders of \texttt{backend-server} (code under \texttt{src/backend/})}
+\caption{Folders of the \texttt{NOVA} workspace}
 \label{tab:folders}
 \centering
 \footnotesize
@@ -677,43 +676,50 @@ Repository & Contents\\
 \hline
 Folder & What it holds & FR\\
 \hline
-\texttt{hub/} & Orchestrator, Reader, sealing, records, explanations, demo scenarios, map & 1--12\\
-\mbox{\hspace{0.8em}\texttt{hub/db/}} & SQLite tables and migrations & 2, 12\\
-\mbox{\hspace{0.8em}\texttt{hub/channels/}} & Wi-Fi, IR and Bluetooth adapters, a stub, channel tests & 3, 7\\
-\mbox{\hspace{0.8em}\texttt{hub/ral/}} & Robot Abstraction Layer: linear actuators, simulator, script & 9, 11\\
-\texttt{server/} & FastAPI routes, sign-in, hub gateway, enclave link & all\\
-\texttt{enclave/} & Enclave program, handlers, unsealing, autonomy policy & 6, 8, 10\\
-\texttt{common/} & Hub messages, run-log rules, sealing format & 12\\
-\texttt{firmware/} & Arduino sketch for the actuators & 10, 11\\
-\texttt{deploy/} & k3s manifests, enclave image, AWS test & --\\
-\texttt{openapi/} & API contract shared with the Dashboard & --\\
-\texttt{tests/} & Unit and contract tests (289) & 1--12\\
+\texttt{actuator/} & The hand that presses the controls & 9--11\\
+\mbox{\hspace{0.8em}\texttt{firmware/}} & Arduino sketch for the linear actuators & 10, 11\\
+\mbox{\hspace{0.8em}\texttt{simulator/}} & Unity and web simulators in place of the hand & 9, 11\\
+\texttt{hub/} & Orchestrator, Reader, sealing, records, Safety Guard, scan, routines, learning & 1--12\\
+\mbox{\hspace{0.8em}\texttt{db/}} & SQLite tables and migrations & 2, 12\\
+\mbox{\hspace{0.8em}\texttt{channels/}} & Wi-Fi, IR and Bluetooth adapters, a stub, channel tests & 3, 7\\
+\mbox{\hspace{0.8em}\texttt{ral/}} & Robot Abstraction Layer: linear actuators, simulator, script & 9, 11\\
+\texttt{server/} & The parts on AWS & all\\
+\mbox{\hspace{0.8em}\texttt{api/}} & FastAPI routes, sign-in, hub gateway, enclave link, OpenAPI contract & all\\
+\mbox{\hspace{0.8em}\texttt{enclave/}} & Enclave program, handlers, unsealing, autonomy policy & 6, 8, 10\\
+\mbox{\hspace{0.8em}\texttt{dashboard/}} & Resident's Dashboard with a browser mock & 1--12\\
+\mbox{\hspace{0.8em}\texttt{deploy/}} & k3s manifests, enclave image, AWS test & --\\
+\texttt{common/} & Hub messages, run-log rules, sealing format, the \texttt{nova} command & 12\\
+\texttt{training/} & The \texttt{ai\_engine} package and the training of the models & 1, 2, 8\\
+\texttt{settings/} & All default values of the hub, server, enclave and risk & --\\
+\texttt{standards/} & Team rules C-01 to C-13, data model, run log, AI output & --\\
+\texttt{scripts/} & The whole demo on one laptop & --\\
+\texttt{tests/} & Unit and contract tests of each part & 1--12\\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{Modules}
 \begin{enumerate}
-\itemhead{Hub and Control Orchestrator (backend-server, hub mode)}
+\itemhead{Hub and Control Orchestrator (\texttt{hub/})}
 The orchestrator carries out a run whatever the source of its answers. Its rules are fixed in code: wireless first and the press only after wireless failed or when there is none; the press only right after the gate passed; at most two presses, the second only after a failed check and a new gate; an unsure result is looked at once more without pressing again; the emergency stop turns the hand off first and then cancels everything open; a high-risk device gets a notification after every run. Answers come through one interface: the real ones go over the link to the enclave, and a demo scenario gives fixed ones. The Reader takes one photo per step with the exposure locked, at most 1,280 pixels on its longest side, and seals it with a new KMS data key (AES-256-GCM).
 
-\itemhead{Server (backend-server, server mode)}
+\itemhead{Server (\texttt{server/api/})}
 FastAPI implements every route of our OpenAPI contract (version 0.7.0) and relays them to the hub, answering 503 while the hub is offline. It handles sign-in with a session cookie and a limit on wrong passwords, waits for the hub to confirm an emergency stop, and passes the hub's model requests to the enclave without holding up its other messages.
 
-\itemhead{Nitro Enclave program}
+\itemhead{Nitro Enclave program (\texttt{server/enclave/})}
 The enclave program receives its settings and temporary AWS credentials at start, then answers one request at a time: \texttt{recognize}, \texttt{check}, \texttt{people} and \texttt{decide}. It opens a photo only after KMS has checked its attestation (PCR0), so neither the instance nor S3 sees a photo in the clear. The autonomy policy (Requirement 6) runs here as fixed rules.
 
-\itemhead{AI models (ai-engine)}
+\itemhead{AI models (\texttt{training/})}
 \textit{Control detector.} YOLO11n at 640 pixels, three classes (switch, toggle, power strip). It was trained on 3,702 images (1,769 public, 1,674 synthetic, 259 from the team, the dormitory touch panels counted twice), chose its best epoch on a separate validation set of 226 images, and was scored once on 582 test photos from the team's own sessions. Table~\ref{tab:det} summarizes the dataset, the results of the models and the training, Fig.~\ref{fig:data} shows sample photos of the dataset, and Fig.~\ref{fig:detex} shows detections on sample photos. The public photos come from ten sources, among them six datasets on Roboflow Universe and photos from Open Images~\cite{openimages}, each under a free license. The synthetic ones are rendered in Blender, a common way to add variety when real photos are few~\cite{tobin}. \textit{Light detector.} A second YOLO11n with one class finds the ceiling light of the demo room, which an open-vocabulary detector (YOLO-World~\cite{yoloworld}) missed in all 14 test frames; it finds all 14, and hard negatives from a phone scan of the room cut its extra boxes from 423 to 6. \textit{Linker.} A probability table of the device behind a key given the room type, the number of keys on the plate and the key's position, built from rules and the team's labels. Its first guess agrees with the team's label for 0.931 of 58 keys. \textit{Effect check.} A siamese MobileNetV3 trained on synthetic before-and-after pairs links 0.44 of the keys to the right device right after a press, against 0.27 for a brightness comparison. Fig.~\ref{fig:models} shows the four models as they are presented in the demo video.
 
 \itemhead{Robot Abstraction Layer and firmware}
-The RAL has one interface (go to a spot, press, release, stop) and two implementations, chosen in a settings file: the linear actuators and a script that only records calls for tests. The Arduino sketch takes \texttt{PRESS}, \texttt{RELEASE}, \texttt{STOP}, \texttt{RESET} and \texttt{PING} at 115,200 baud and protects the hand by itself: a push is cut at 2 seconds, an actuator held out for 5 seconds goes back on its own, and after a stop nothing moves until a reset. ``Go to a spot'' asks a team member to carry the actuator there.
+The RAL (\texttt{hub/ral/}) has one interface (go to a spot, press, release, stop) and two implementations, chosen in a settings file: the linear actuators and a script that only records calls for tests. The Arduino sketch (\texttt{actuator/firmware/}) takes \texttt{PRESS}, \texttt{RELEASE}, \texttt{STOP}, \texttt{RESET} and \texttt{PING} at 115,200 baud and protects the hand by itself: a push is cut at 2 seconds, an actuator held out for 5 seconds goes back on its own, and after a stop nothing moves until a reset. ``Go to a spot'' asks a team member to carry the actuator there.
 
-\itemhead{Dashboard (live-demo)}
+\itemhead{Dashboard (\texttt{server/dashboard/})}
 A React and TypeScript web app, typed from the OpenAPI contract, with an emergency stop and a pause switch on every screen. Its screens are Home, \sr{}, Send the robot, Devices (mappings by room and on a 2D or 3D map built from a LiDAR scan of the room), Routines, Failures and History. A browser mock answers every route with demo data, so the Dashboard was built in parallel with the backend and can be shown without a server.
 
-\itemhead{Simulator (sim-demo) and harness}
-The Unity simulator shows the whole process with a full robot, which the prototype cannot. Fig.~\ref{fig:sim} shows it in the demo video. The harness holds the standards and skills that check conformance, run logs, datasets and requirement coverage, and compare a new model with the previous one before it is adopted.
+\itemhead{Simulator and standards}
+The Unity simulator (\texttt{actuator/simulator/}) shows the whole process with a full robot, which the prototype cannot. Fig.~\ref{fig:sim} shows it in the demo video. The standards (\texttt{standards/}) fix the rules that every part follows: the common rules C-01 to C-13, the data model, the run log and the output of the models.
 \end{enumerate}
 \begin{table}[!t]
 \caption{Dataset, models and training of the control detector}
@@ -770,7 +776,7 @@ Inference speed & 1.9 ms per image\\
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{models_row}
-\caption{The four models of the ML Engine, as presented in the demo video: (1) the control detector (YOLO11n, 640 pixels, three classes), 0.809 mAP50 at 1.9~ms per image; (2) the ceiling-light detector (YOLO11n, one class), which finds the lit light in 14 of 14 test frames, against none before; (3) the Linker, a probability table with the best assignment, whose first guess agrees with the team's labels for 0.931 of the keys; (4) the effect check, a siamese MobileNetV3, which links 0.44 of the keys right after a press against 0.27 for the brightness comparison, on synthetic scenes.}
+\caption{The four models of the ML Engine, as presented in the demo video, from left to right: (1) the control detector (YOLO11n, 640 pixels, three classes), 0.809 mAP50 at 1.9~ms per image; (2) the ceiling-light detector (YOLO11n, one class), which finds the lit light in 14 of 14 test frames, against none before; (3) the Linker, a probability table with the best assignment, whose first guess agrees with the team's labels for 0.931 of the keys; (4) the effect check, a siamese MobileNetV3, which links 0.44 of the keys right after a press against 0.27 for the brightness comparison, on synthetic scenes.}
 \label{fig:models}
 \end{figure*}
 
@@ -778,7 +784,7 @@ Inference speed & 1.9 ms per image\\
 \centering
 \subfloat[]{\includegraphics[height=1.62in]{sim_press}}\hfil
 \subfloat[]{\includegraphics[height=1.62in]{sim_log}}
-\caption{The Unity simulator (sim-demo) runs the same process with a full robot, LG CLOiD, in the demo video: (a) after Wi-Fi failed, the robot passes the safety check and presses switch SW-01 with its arm, while its camera view (right) shows the switch found at 0.96 and a wall panel rejected; (b) its run log, from finding the switch and rejecting the wall panel (S1) and verifying the link (S2) to the arrival routine (S3, S4) and the Wi-Fi command that failed, which lowers the score of that channel from 0.66 to 0.45 (S5, S7).}
+\caption{The Unity simulator runs the same process with a full robot, LG CLOiD, in the demo video: (a) after Wi-Fi failed, the robot passes the safety check and presses switch SW-01 with its arm, while its camera view (right) shows the switch found at 0.96 and a wall panel rejected; (b) its run log, from finding the switch and rejecting the wall panel (S1) and verifying the link (S2) to the arrival routine (S3, S4) and the Wi-Fi command that failed, which lowers the score of that channel from 0.66 to 0.45 (S5, S7).}
 \label{fig:sim}
 \end{figure*}
 
@@ -874,28 +880,28 @@ Fig.~\ref{fig:run} shows the \sr{} screen with the plan and the wireless result 
 %=====================================================================
 \section{Installation Guide}
 {\raggedright
-This guide sets up the demonstration on one laptop: the hub with the demo scenarios, the server and the Dashboard, with the actuator on USB. The full AWS deployment is described in \texttt{backend-server/deploy/README.md}.
+This guide sets up the demonstration on one laptop: the hub with the demo scenarios, the server and the Dashboard, with the actuator on USB. The full AWS deployment is described in \texttt{server/deploy/README.md} of \texttt{NOVA}.
 
 \subsection{Requirements}
 \begin{itemize}
 \item macOS or Windows, Python 3.11 with uv, Node.js 20 and Git.
-\item For the hand: an Arduino Uno-class board, a BTS7960 driver, a 12 V linear actuator and its power adapter, wired as in \texttt{backend-server/firmware/README.md}. Without them, setting \texttt{hand: script} in \texttt{settings/hub.yaml} records the presses instead.
+\item For the hand: an Arduino Uno-class board, a BTS7960 driver, a 12 V linear actuator and its power adapter, wired as in \texttt{actuator/firmware/README.md}. Without them, setting \texttt{hand: script} in \texttt{settings/hub.yaml} records the presses instead.
 \item A Logitech StreamCam (USB-C webcam) for the camera steps.
 \end{itemize}
 
 \subsection{Steps}
 \begin{enumerate}
-\item \textbf{Get the code.} Clone \texttt{backend-server} and \texttt{live-demo} from the \texttt{sweg9} organization into the same folder, with \texttt{-{}-recurse-submodules} so the shared standards come too.
-\item \textbf{Install.} In \texttt{backend-server}: \texttt{uv sync -{}-extra server -{}-extra hub}. In \texttt{live-demo}: \texttt{npm install}. Run \texttt{uv run pytest} to check the backend.
-\item \textbf{Upload the firmware.} Open \texttt{firmware/actuator/actuator.ino} in the Arduino IDE, choose the board and port, and upload. Put the port (for example \texttt{COM6} or \texttt{/dev/cu.usbserial-*}) in \texttt{serial\_port} of \texttt{settings/hub.yaml}, and try the hand with \texttt{uv run backend hand ping} and \texttt{hand press}.
-\item \textbf{Start everything.} In \texttt{backend-server}, run \texttt{scripts/demo.sh up} (on Windows, \texttt{.\textbackslash scripts\textbackslash demo.ps1 up}). The first run asks for an app password and keeps only its hash. It starts a fresh demo home, the server on port 8000, the hub and the Dashboard.
+\item \textbf{Get the code.} Clone \texttt{NOVA} from the \texttt{sweg9} organization. It holds every part, the settings and the standards in one workspace.
+\item \textbf{Install.} In \texttt{NOVA}: \texttt{uv sync -{}-extra server -{}-extra hub}, and \texttt{npm install} in \texttt{server/dashboard}. Run \texttt{uv run pytest} to check the hub, the server and the enclave.
+\item \textbf{Upload the firmware.} Open \texttt{actuator/firmware/actuator/actuator.ino} in the Arduino IDE, choose the board and port, and upload. Put the port (for example \texttt{COM6} or \texttt{/dev/cu.usbserial-*}) in \texttt{serial\_port} of \texttt{settings/hub.yaml}, and try the hand with \texttt{uv run nova hand ping} and \texttt{hand press}.
+\item \textbf{Start everything.} In \texttt{NOVA}, run \texttt{scripts/demo.sh up} (on Windows, \texttt{.\textbackslash scripts\textbackslash demo.ps1 up}). The first run asks for an app password and keeps only its hash. It starts a fresh demo home, the server on port 8000, the hub and the Dashboard.
 \item \textbf{Open the Dashboard} at \url{http://localhost:5173} and sign in with that password.
 \item \textbf{Play the scenarios.} In a second terminal, \texttt{scripts/demo.sh play 1} plays use case 1 and \texttt{play 3} plays use case 2. Each prints pass or fail with the times; the run appears live on the Dashboard.
 \end{enumerate}
 
 \subsection{Notes}
 \begin{itemize}
-\item The Dashboard alone runs with \texttt{npm run dev} in \texttt{live-demo}, answered by its browser mock (password \texttt{nova-demo}); no server is needed.
+\item The Dashboard alone runs with \texttt{npm run dev} in \texttt{server/dashboard}, answered by its browser mock (password \texttt{nova-demo}); no server is needed.
 \item Passwords and AWS keys are never committed; they are read from the environment or from git-ignored files.
 \item Logs are written to \texttt{data/demo/}. If something stops, the \texttt{*.err.log} files there show why.
 \end{itemize}
@@ -916,9 +922,9 @@ The prototype shows that the last step of a smart-home routine, the control that
 
 \textit{Privacy shaped the architecture.} Keeping video at home, sealing single photos and opening them only in an attested enclave made the design harder, and the AWS test found five faults that no local test showed. It also made the privacy claim something we could test rather than only state.
 
-\textit{Requirements changed, and the documents changed with them.} The team replaced the cloud VLM with local models and moved the server back to AWS during the project. A shared API contract with a browser mock let the Dashboard and the backend be built in parallel, and shared standards kept seven repositories consistent.
+\textit{Requirements changed, and the documents changed with them.} The team replaced the cloud VLM with local models and moved the server back to AWS during the project. A shared API contract with a browser mock let the Dashboard and the backend be built in parallel, and shared standards kept the repositories consistent. At the end, we gathered the code by where it runs into one workspace, \texttt{NOVA}.
 
-\textit{Limitations.} The light detector knows only the demo room's ceiling light. The wireless adapters have been tested only against stand-ins, not real plugs or a real IR blaster. A person carries the actuator, and only the people detector has run in the enclave on AWS. Next, we plan to collect real before-and-after pairs, train the device detector on more kinds of devices, and try the scan, the triggers and the wireless adapters on real devices before the public demonstration on December 11.
+\textit{Limitations.} The light detector knows only the demo room's ceiling light. The wireless adapters have been tested only against stand-ins, not real plugs or a real IR blaster. A person carries the actuator, and only the people detector has run in the enclave on AWS. Future work is to collect real before-and-after pairs, train the device detector on more kinds of devices, and try the scan, the triggers and the wireless adapters on real devices.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

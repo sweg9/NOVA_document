@@ -15,7 +15,7 @@
 |---|---|---|---|
 | 1 | Photograph | Take photos per condition, including before and after pairs | Originals |
 | 2 | Clean | Remove blurry photos, delete metadata, mask what identifies a person | Cleaned photos |
-| 3 | Draft boxes | Grounding DINO or OWL-ViT drafts the boxes | Draft records (`draft`) |
+| 3 | Draft boxes | Grounding DINO drafts the boxes | Draft records (`draft`) |
 | 4 | Label | Correct the boxes by hand and fill in the fields | Label files |
 | 5 | Check | Another member checks the labels and masking | Checked records (`reviewed`) |
 | 6 | Fix | Keep the test photos aside and fix the version | Fixed records (`frozen`) |

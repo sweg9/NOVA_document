@@ -2,7 +2,7 @@
 
 | Paper | Description |
 |---|---|
-| [Proposal](./proposal) | NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes, as built for December 4, 2026: motivation, requirements, development environment, specifications, architecture and implementation, use cases, installation guide and discussion (IEEE format, 21 pages), with the presentation slides. This is the reference document for the whole wiki |
+| [Proposal](./proposal) | NOVA: Non-connected Object Vision and Actuation for Proactive Smart Homes, the final version: motivation, requirements, development environment, specifications, architecture and implementation, use cases, installation guide and discussion (IEEE format, 22 pages), with the presentation slides. This is the reference document for the whole wiki |
 
 ## Add a paper
 

@@ -4,7 +4,7 @@ The product uses no prompts: all recognition runs on local models (see [Models](
 
 ## 1. Text queries for drafting boxes
 
-Grounding DINO or OWL-ViT drafts the boxes from text queries, without retraining. The queries below are drafts, to be tuned on the first photos.
+Grounding DINO drafts the boxes from text queries, without retraining. The queries below are drafts, to be tuned on the first photos.
 
 | Kind | Query |
 |---|---|
